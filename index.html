@@ -1,14 +1,208 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BassForge - Actualizaciones</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08121e">
+  <meta name="description" content="BassForge: reproductor de música local para Android con Audio Lab, ecualizador, Control Sub, Concert Hall y Slowed. Información y novedades oficiales.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BassForge — Tu música, tu sonido">
+  <meta property="og:description" content="Explora BassForge, sus herramientas de audio y novedades oficiales para Android.">
+  <title>BassForge — Tu música, tu sonido</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111e;
+      --bg2: #0c1b2c;
+      --surface: rgba(16, 35, 53, .78);
+      --surface-solid: #102438;
+      --line: rgba(134, 181, 211, .14);
+      --text: #f2f9ff;
+      --muted: #9bb1c3;
+      --cyan: #5bdbff;
+      --blue: #5d92ff;
+      --mint: #88f0d0;
+      --max: 1140px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 98px; }
+    body { margin: 0; color: var(--text); background: var(--bg); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .backdrop { position: absolute; overflow: hidden; top: 0; inset-inline: 0; height: 880px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 540px 430px at 77% 28%, rgba(33,103,167,.25), transparent 78%), radial-gradient(ellipse 560px 440px at 17% 23%, rgba(40,78,155,.14), transparent 76%), linear-gradient(180deg,#0a192a 0%,#07111e 100%); }
+    .backdrop::after { content: ""; position: absolute; inset: 0; opacity: .22; background-image: linear-gradient(rgba(121,174,218,.14) 1px, transparent 1px),linear-gradient(90deg, rgba(121,174,218,.14) 1px, transparent 1px); background-size: 78px 78px; mask-image: linear-gradient(to bottom, black, transparent 83%); }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header { height: 84px; display: flex; align-items: center; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(168,201,231,.09); background: rgba(7,17,30,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 850; letter-spacing: -.04em; font-size: 24px; white-space: nowrap; }
+    .brand-emblem { width: 39px; height: 39px; border: 1px solid rgba(139,220,252,.5); border-radius: 13px; display:flex; gap:3px; align-items:center; justify-content:center; background:linear-gradient(140deg, rgba(29,83,125,.95), rgba(12,34,57,.95)); box-shadow: 0 8px 24px rgba(0,0,0,.19); }
+    .brand-emblem i { display:block; width:3px; border-radius:3px; background:linear-gradient(180deg,#8beaff,#4a91e9); }
+    .brand-emblem i:nth-child(1),.brand-emblem i:nth-child(5) { height: 10px; } .brand-emblem i:nth-child(2),.brand-emblem i:nth-child(4) { height: 21px; } .brand-emblem i:nth-child(3) { height: 29px; }
+    .brand span:last-child span { color: var(--cyan); }
+    .nav { display:flex; flex-wrap:wrap; align-items:center; gap: 26px; }
+    .nav a { font-size: 13px; font-weight: 650; color:#b8cbd9; text-decoration:none; transition:color .15s; }
+    .nav a:hover { color:#fff; }
+    .nav .nav-pill { padding: 10px 16px; border: 1px solid rgba(111,193,239,.3); border-radius: 99px; background:rgba(51,105,154,.12); color:#dcf4ff; }
+    .eyebrow { display:inline-flex; align-items:center; gap: 8px; font-weight: 800; font-size: 11px; letter-spacing:.14em; text-transform:uppercase; color:#7ad7f8; }
+    .eyebrow::before { content:""; display:block; width:7px; height:7px; background:#61ddff; box-shadow:0 0 0 5px rgba(75,183,241,.12); border-radius:100%; }
+    .hero { display:grid; grid-template-columns:1fr 1.03fr; align-items:center; gap:64px; padding:100px 0 106px; min-height:610px; }
+    .hero h1 { font-size: clamp(46px, 5.2vw, 74px); line-height:1.045; letter-spacing:-.068em; font-weight: 850; margin:22px 0 25px; max-width: 640px; }
+    .shine { background:linear-gradient(100deg, #91ecff 10%, #57bdff 57%, #8d9cfc 100%); background-clip:text; -webkit-background-clip:text; color:transparent; }
+    .lead { font-size:17px; color:var(--muted); max-width:525px; line-height:1.8; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:36px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; font-weight:800; font-size:13px; text-decoration:none; min-height:47px; padding:12px 19px; border-radius:12px; transition:transform .16s, border-color .16s, filter .16s; }
+    .btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .btn-primary { background:linear-gradient(115deg,#65e5ff,#6fa9ff); color:#08233c; box-shadow:0 12px 34px rgba(39,143,210,.19); }
+    .btn-outline { border:1px solid rgba(145,187,224,.24); background:rgba(14,33,50,.64); color:#dbefff; }
+    .small-note { color:#8aa8bd; font-size:12px; margin-top:26px; }
+    .hero-art { position:relative; padding:30px 3px 23px; isolation:isolate; }
+    .hero-art::before { content:""; position:absolute; inset:5% 5% 0; border-radius:50%; filter:blur(65px); z-index:-1; background:radial-gradient(circle,rgba(27,163,226,.24),rgba(18,77,164,.13) 48%,transparent 75%); }
+    .player-panel { max-width:490px; margin:auto; padding:27px 26px 24px; background:linear-gradient(155deg,rgba(25,54,78,.96),rgba(10,29,47,.94)); border:1px solid rgba(146,215,251,.21); border-radius:25px; box-shadow:0 31px 90px rgba(1,8,19,.43), inset 0 1px 0 rgba(236,252,255,.08); transform:rotate(-2deg); }
+    .panel-top { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#cbe1ef; font-size:11px; font-weight:850; letter-spacing:.1em; }
+    .panel-chip { background:rgba(111,232,214,.1); border:1px solid rgba(111,232,214,.27); color:#a7f6e5; border-radius:30px; padding:5px 10px; letter-spacing:.05em; font-size:10px; }
+    .eq-visual { margin-top:22px; padding:23px 20px 14px; border-radius:18px; border:1px solid rgba(167,213,245,.09); background:linear-gradient(180deg,rgba(12,31,50,.85),rgba(11,32,52,.56)); }
+    .eq-labels { display:flex; justify-content:space-between; color:#8eb1c8; font-size:10px; letter-spacing:.06em; }
+    .eq-graph { height:130px; display:flex; align-items:center; justify-content:center; gap:7px; margin:7px 0 10px; position:relative; }
+    .eq-graph::before { content:""; position:absolute; height:1px; left:0; right:0; top:50%; background:rgba(110,167,200,.2); }
+    .eq-graph .bar { width:5px; height:var(--h); border-radius:5px; background:linear-gradient(0deg,#315fa3,#43bfe6 65%,#8aeeff); opacity:var(--opacity,1); box-shadow:0 0 10px rgba(74,199,237,.13); }
+    .panel-metrics { display:flex; justify-content:space-between; gap:14px; margin-top:20px; }
+    .metric { flex:1; min-width:0; padding:14px; border-radius:13px; background:rgba(91,160,199,.09); border:1px solid rgba(148,202,235,.1); }
+    .metric-label { display:block; color:#8aaec6; font-size:9px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .metric-value { display:block; color:#e4f8ff; font-size:21px; font-weight:850; margin-top:2px; letter-spacing:-.04em; }
+    .metric-value span { font-size:11px; font-weight:600; color:#85cde4; }
+    .sub-line { display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(151,201,230,.11); padding-top:18px; margin-top:22px; font-size:12px; font-weight:760; color:#e5f5ff; }
+    .sub-line b { color:#8fe8ff; font-weight:850; }
+    .hero-caption { display:block; text-align:center; font-size:11px; color:#7194aa; margin-top:21px; }
+    section { scroll-margin-top:110px; }
+    .section { padding:85px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:34px; }
+    .section h2 { margin:13px 0 0; line-height:1.15; font-size:clamp(30px,3.8vw,45px); letter-spacing:-.052em; }
+    .section-intro { color:var(--muted); font-size:15px; max-width:410px; line-height:1.8; margin:0; }
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .feature { min-height:214px; padding:26px; border:1px solid var(--line); border-radius:19px; background:linear-gradient(145deg,rgba(18,43,64,.8),rgba(11,27,43,.65)); transition:transform .17s,border-color .17s; }
+    .feature:hover { transform:translateY(-4px); border-color:rgba(114,207,242,.32); }
+    .feature-ico { width:41px; height:41px; display:flex; align-items:center; justify-content:center; border-radius:12px; font-size:14px; letter-spacing:-.06em; font-weight:900; color:#b4f0ff; background:linear-gradient(135deg,rgba(50,134,185,.32),rgba(37,76,153,.23)); border:1px solid rgba(95,181,237,.19); }
+    .feature h3 { font-size:17px; letter-spacing:-.02em; margin:20px 0 7px; }
+    .feature p { color:var(--muted); font-size:13px; line-height:1.8; margin:0; }
+    .update-section { position:relative; background:linear-gradient(180deg,rgba(14,32,49,.61),rgba(9,24,41,.55)); border-top:1px solid rgba(156,198,226,.08); border-bottom:1px solid rgba(156,198,226,.08); }
+    .update-card { display:grid; grid-template-columns: 1.2fr .8fr; gap:38px; align-items:center; padding:42px; border-radius:24px; border:1px solid rgba(123,190,235,.18); background:radial-gradient(circle at 92% 16%,rgba(44,111,184,.21),transparent 39%),linear-gradient(130deg,rgba(22,49,74,.86),rgba(9,27,45,.86)); box-shadow:0 24px 85px rgba(0,0,0,.12); }
+    .status-tag { display:inline-flex; align-items:center; gap:8px; border-radius:30px; padding:7px 12px; color:#d4eaff; background:rgba(105,159,222,.13); border:1px solid rgba(123,190,247,.2); font-size:11px; font-weight:800; }
+    .status-tag i { width:6px;height:6px;border-radius:100%;background:#70b8ff; }
+    .update-card h2 { margin:17px 0 16px; font-size:clamp(32px,4vw,48px); }
+    .update-card p { max-width:525px; color:var(--muted); font-size:14px; line-height:1.85; }
+    .release-list { margin:0; padding:0; list-style:none; display:grid; gap:13px; }
+    .release-list li { display:flex; align-items:flex-start; gap:13px; border:1px solid rgba(148,204,241,.13); border-radius:14px; background:rgba(8,24,41,.38); padding:15px; color:#d8e9f5; font-size:13px; }
+    .release-list .tick { display:flex; align-items:center; justify-content:center; flex:none; width:22px; height:22px; border-radius:100%; background:rgba(54,185,211,.14); color:#88ebff; font-size:13px; font-weight:900; }
+    .availability { margin-top:20px; padding:15px 18px; display:flex; gap:12px; align-items:flex-start; border:1px solid rgba(149,193,225,.16); border-radius:14px; background:rgba(12,33,52,.45); }
+    .availability strong { display:block; font-size:13px; }
+    .availability p { color:var(--muted); font-size:12px; margin:3px 0 0; line-height:1.6; }
+    .faq-section { padding-bottom:100px; }
+    .faqs { max-width:800px; margin-inline:auto; display:grid; gap:10px; }
+    .faqs details { border:1px solid var(--line); border-radius:15px; background:rgba(17,39,58,.68); padding:18px 21px; }
+    .faqs summary { font-size:14px; font-weight:750; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .faqs summary::-webkit-details-marker { display:none; }
+    .faqs summary::after { content:"+"; color:var(--cyan); font-size:22px; font-weight:400; line-height:1; }
+    .faqs details[open] summary::after { content:"−"; }
+    .faqs p { color:var(--muted); font-size:13px; line-height:1.9; margin:12px 0 3px; }
+    .site-footer { border-top:1px solid var(--line); padding:30px 0 34px; color:var(--muted); font-size:12px; }
+    .footer-inner { display:flex; align-items:center; gap:24px; justify-content:space-between; flex-wrap:wrap; }
+    .footer-links { display:flex; gap:22px; flex-wrap:wrap; }
+    .footer-links a { color:#accde2; text-decoration:none; }
+    .footer-links a:hover { color:#fff; }
+    .store-link { display:none; }
+    .store-link.is-ready { display:inline-flex; }
+    .store-note { display:inline-flex; align-items:center; color:#a9c9de; font-size:12px; font-weight:650; }
+    .store-note.is-hidden { display:none; }
+    @media (max-width: 930px) { .hero { grid-template-columns:1fr; padding:70px 0 70px; gap:34px; } .hero h1 { max-width:690px; } .hero-art { max-width:550px; width:100%; margin-inline:auto; } .features-grid { grid-template-columns:repeat(2,1fr); } .update-card { grid-template-columns:1fr; padding:34px; } .nav { gap:16px; } .header-inner { flex-wrap:wrap; padding:14px 0; } .site-header { height:auto; min-height:84px; } }
+    @media (max-width: 620px) { .container { width:calc(100% - 34px); } .site-header { position:relative; } .brand { font-size:21px; } .nav { gap:12px 17px; } .nav a { font-size:12px; } .nav .nav-pill { padding:7px 11px; } .hero { padding:51px 0 55px; } .hero h1 { font-size:clamp(43px,11vw,61px); } .lead { font-size:15px; } .hero-art { padding:8px 0; } .player-panel { padding:19px; transform:none; } .eq-visual { padding:16px 12px 12px; } .eq-graph { gap:5px; } .eq-graph .bar { width:4px; } .panel-metrics { gap:8px; } .metric { padding:12px 9px; } .metric-value { font-size:18px; } .section { padding:65px 0; } .section-head { display:block; } .section-intro { margin-top:17px; } .features-grid { grid-template-columns:1fr; } .feature { min-height:0; } .update-card { padding:25px 20px; } .faq-section { padding-bottom:70px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; animation:none !important; } }
+  </style>
 </head>
 <body>
-    <h1>BassForge</h1>
-    <p>Servicio oficial de información de actualizaciones.</p>
-    <p>Las nuevas versiones se anunciarán desde la aplicación.</p>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="BassForge, ir al inicio"><span class="brand-emblem" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Bass<span>Forge</span></span></a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#novedades">Novedades</a>
+        <a href="#actualizaciones">Actualizaciones</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="nav-pill store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#">Google Play ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="container hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Reproductor local · Android · Audio Lab</span>
+        <h1 id="hero-title">Tu música.<br>Tu sonido.<br><span class="shine">A tu manera.</span></h1>
+        <p class="lead">Escucha tu biblioteca local y personaliza tu experiencia con herramientas de audio, controles de graves y ambientes de sonido en una sola aplicación.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#funciones">Explorar BassForge <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#novedades">Conocer la versión 1.1.1 <span aria-hidden="true">→</span></a></div>
+        <p class="small-note">Distribución mediante Google Play · Este sitio es informativo</p>
+      </div>
+      <div class="hero-art">
+        <div class="player-panel" aria-label="Ilustración conceptual de Audio Lab y sus controles de sonido" role="img">
+          <div class="panel-top"><span>AUDIO LAB / BASSFORGE</span><span class="panel-chip">DSP</span></div>
+          <div class="eq-visual"><div class="eq-labels"><span>ECUALIZACIÓN</span><span>PERSONALIZA TU SONIDO</span></div>
+            <div class="eq-graph" aria-hidden="true">
+              <span class="bar" style="--h:24px;--opacity:.6"></span><span class="bar" style="--h:42px"></span><span class="bar" style="--h:66px"></span><span class="bar" style="--h:88px"></span><span class="bar" style="--h:111px"></span><span class="bar" style="--h:82px"></span><span class="bar" style="--h:58px"></span><span class="bar" style="--h:41px"></span><span class="bar" style="--h:69px"></span><span class="bar" style="--h:93px"></span><span class="bar" style="--h:74px"></span><span class="bar" style="--h:48px"></span><span class="bar" style="--h:29px;--opacity:.65"></span><span class="bar" style="--h:54px"></span><span class="bar" style="--h:86px"></span><span class="bar" style="--h:103px"></span><span class="bar" style="--h:78px"></span><span class="bar" style="--h:47px"></span><span class="bar" style="--h:29px;--opacity:.65"></span>
+            </div><div class="eq-labels"><span>BAJOS</span><span>MEDIOS</span><span>AGUDOS</span></div>
+          </div>
+          <div class="panel-metrics"><div class="metric"><span class="metric-label">SLOWED</span><span class="metric-value">0.85<span>×</span></span></div><div class="metric"><span class="metric-label">SUBSÓNICO</span><span class="metric-value">35<span> Hz</span></span></div><div class="metric"><span class="metric-label">AMBIENTE</span><span class="metric-value" style="font-size:15px;margin-top:8px">Hall</span></div></div>
+          <div class="sub-line"><span>Perfiles personalizados</span><b>Audio · DSP · Ambiente</b></div>
+        </div><span class="hero-caption">Representación conceptual · No es una captura de la aplicación</span>
+      </div>
+    </section>
+    <section id="funciones" class="section">
+      <div class="container"><div class="section-head"><div><span class="eyebrow">Funciones</span><h2>Más control sobre tu audio</h2></div><p class="section-intro">Una biblioteca local con herramientas para adaptar el sonido a tus preferencias.</p></div>
+        <div class="features-grid">
+          <article class="feature"><div class="feature-ico" aria-hidden="true">EQ</div><h3>Ecualizador</h3><p>Ajusta las bandas de frecuencia y adapta el carácter de tu música desde Audio Lab.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">SUB</div><h3>Control Sub</h3><p>Gestiona los graves y el filtro subsónico con opciones de 25, 30 y 35 Hz.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">CH</div><h3>Concert Hall</h3><p>Agrega una sensación de ambiente y reverberación a tu reproducción.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">0.85</div><h3>Slowed</h3><p>Escucha a una velocidad y un tono más bajos con tres intensidades seleccionables.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">♪</div><h3>Biblioteca local</h3><p>Organiza y reproduce la música almacenada en tu dispositivo Android.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">PR</div><h3>Perfiles de sonido</h3><p>Conserva distintas configuraciones de audio y cambia entre ellas fácilmente.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="novedades" class="section update-section">
+      <div class="container"><div class="update-card"><div><span class="status-tag"><i aria-hidden="true"></i> PRÓXIMA ACTUALIZACIÓN</span><h2>BassForge <span class="shine">1.1.1</span></h2><p>Estamos preparando la siguiente versión para Google Play. Reúne nuevas posibilidades de escucha y mejoras para seguir personalizando tu música.</p><div class="availability"><span aria-hidden="true" style="font-size:19px">◷</span><div><strong>Publicación pendiente</strong><p>La versión 1.1.1 todavía no se anuncia como publicada en este sitio. La disponibilidad se confirmará una vez que aparezca en Google Play.</p></div></div></div>
+        <div><ul class="release-list"><li><span class="tick">✓</span><span><strong>Slowed</strong><br>Reproducción lenta con tres intensidades.</span></li><li><span class="tick">✓</span><span><strong>Filtro subsónico a 35 Hz</strong><br>Una nueva opción para personalizar el Control Sub.</span></li><li><span class="tick">✓</span><span><strong>Avisos de actualizaciones</strong><br>Consulta de versiones desde Acerca de BassForge.</span></li></ul></div>
+      </div></div>
+    </section>
+    <section id="actualizaciones" class="section">
+      <div class="container"><div class="section-head"><div><span class="eyebrow">Actualizaciones oficiales</span><h2>Al día, sin complicaciones</h2></div><p class="section-intro">Este sitio ofrece información de versiones. La instalación y actualización de BassForge se realiza mediante Google Play.</p></div>
+        <div class="availability" style="max-width:790px"><span aria-hidden="true" style="font-size:25px;color:var(--cyan)">↗</span><div><strong>¿Buscas BassForge en Google Play?</strong><p>El enlace directo se habilitará cuando se configure y verifique la ficha oficial. Mientras tanto, aquí encontrarás información sobre próximas versiones.</p><a class="btn btn-primary store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#" style="margin-top:16px">Abrir Google Play ↗</a><span class="store-note" data-store-note style="margin-top:12px">Enlace directo pendiente de configuración</span></div></div>
+      </div>
+    </section>
+    <section id="preguntas" class="section faq-section">
+      <div class="container"><div class="section-head" style="justify-content:center;text-align:center"><div><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que debes saber</h2></div></div>
+        <div class="faqs"><details><summary>¿BassForge reproduce música sin conexión?</summary><p>BassForge está diseñado para reproducir música almacenada localmente. Las funciones de consulta de actualizaciones utilizan internet, pero no son necesarias para escuchar tu biblioteca local.</p></details><details><summary>¿Dónde se publican las actualizaciones?</summary><p>Por el momento, la distribución de BassForge se realiza únicamente mediante Google Play. Esta página es informativa y no ofrece descargas directas de APK.</p></details><details><summary>¿Qué es Audio Lab?</summary><p>Es el apartado de BassForge que reúne herramientas para personalizar el sonido, como ecualización, controles de graves, Concert Hall y Slowed.</p></details><details><summary>¿La página instala actualizaciones automáticamente?</summary><p>No. El sitio muestra información pública de versiones. La instalación y las actualizaciones de la aplicación se gestionan desde Google Play.</p></details></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span id="year">2026</span> BassForge · Sitio informativo oficial</span><div class="footer-links"><a href="#inicio">Volver arriba ↑</a><a href="https://github.com/bassforgeapp-dsp/bassforge-updates" target="_blank" rel="noopener noreferrer">Repositorio del sitio ↗</a></div></div></footer>
+  <script>
+    "use strict";
+    // Configura aquí la URL EXACTA de la ficha oficial de BassForge en Google Play.
+    // Déjala vacía hasta verificarla. NO pongas enlaces de prueba o de otras apps.
+    const GOOGLE_PLAY_URL = "";
+    document.getElementById("year").textContent = new Date().getFullYear();
+    let playUrl = null;
+    try {
+      const parsed = new URL(GOOGLE_PLAY_URL);
+      if (parsed.protocol === "https:" && parsed.hostname === "play.google.com" && parsed.pathname === "/store/apps/details" && parsed.searchParams.has("id")) {
+        playUrl = parsed.href;
+      }
+    } catch (_) { /* El enlace seguirá desactivado hasta configurarse. */ }
+    if (playUrl) {
+      document.querySelectorAll("[data-store-link]").forEach(link => {
+        link.href = playUrl;
+        link.classList.add("is-ready");
+      });
+      document.querySelectorAll("[data-store-note]").forEach(note => note.classList.add("is-hidden"));
+    }
+  </script>
 </body>
 </html>
