@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08121e">
-  <meta name="description" content="BassForge: reproductor de música local para Android con Audio Lab, ecualizador, Control Sub, Concert Hall y Slowed. Información y novedades oficiales.">
+  <meta name="description" content="BassForge 1.1.2 disponible en Google Play. Reproductor local para Android con Audio Lab, ecualizador, Control Sub, Concert Hall, Slowed y biblioteca musical.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BassForge — Tu música, tu sonido">
-  <meta property="og:description" content="Explora BassForge, sus herramientas de audio y novedades oficiales para Android.">
-  <title>BassForge — Tu música, tu sonido</title>
+  <meta property="og:description" content="BassForge 1.1.2 ya disponible en Google Play. Conoce Audio Lab, Slowed, los filtros y las novedades de la aplicación.">
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <meta property="og:image" content="https://bassforgeapp-dsp.github.io/bassforge-updates/logo.jpeg">
+  <link rel="canonical" href="https://bassforgeapp-dsp.github.io/bassforge-updates/">
+  <meta property="og:url" content="https://bassforgeapp-dsp.github.io/bassforge-updates/">
+  <title>BassForge 1.1.2 — Tu música, tu sonido</title>
   <style>
     :root {
       color-scheme: dark;
@@ -35,9 +39,13 @@
     .site-header { height: 84px; display: flex; align-items: center; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(168,201,231,.09); background: rgba(7,17,30,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 850; letter-spacing: -.04em; font-size: 24px; white-space: nowrap; }
-    .brand-emblem { width: 39px; height: 39px; border: 1px solid rgba(139,220,252,.5); border-radius: 13px; display:flex; gap:3px; align-items:center; justify-content:center; background:linear-gradient(140deg, rgba(29,83,125,.95), rgba(12,34,57,.95)); box-shadow: 0 8px 24px rgba(0,0,0,.19); }
-    .brand-emblem i { display:block; width:3px; border-radius:3px; background:linear-gradient(180deg,#8beaff,#4a91e9); }
-    .brand-emblem i:nth-child(1),.brand-emblem i:nth-child(5) { height: 10px; } .brand-emblem i:nth-child(2),.brand-emblem i:nth-child(4) { height: 21px; } .brand-emblem i:nth-child(3) { height: 29px; }
+    /* Logotipo oficial: se reutiliza el archivo logo.jpeg de la raíz de GitHub Pages. */
+    .brand-logo { display:block; width:44px; height:44px; flex:none; object-fit:cover; border-radius:12px; border:1px solid rgba(139,220,252,.24); box-shadow:0 8px 24px rgba(0,0,0,.25); background:#090909; }
+    .release-title-row { display:flex; align-items:center; gap:17px; margin-top:16px; }
+    .release-title-row h2 { margin:0; }
+    .release-logo { display:block; width:68px; height:68px; object-fit:cover; flex:none; border-radius:17px; border:1px solid rgba(123,190,235,.28); background:#090909; }
+    .footer-brand { display:inline-flex; align-items:center; gap:10px; }
+    .footer-logo { display:block; width:28px; height:28px; object-fit:cover; border-radius:7px; background:#090909; }
     .brand span:last-child span { color: var(--cyan); }
     .nav { display:flex; flex-wrap:wrap; align-items:center; gap: 26px; }
     .nav a { font-size: 13px; font-weight: 650; color:#b8cbd9; text-decoration:none; transition:color .15s; }
@@ -87,7 +95,11 @@
     .update-section { position:relative; background:linear-gradient(180deg,rgba(14,32,49,.61),rgba(9,24,41,.55)); border-top:1px solid rgba(156,198,226,.08); border-bottom:1px solid rgba(156,198,226,.08); }
     .update-card { display:grid; grid-template-columns: 1.2fr .8fr; gap:38px; align-items:center; padding:42px; border-radius:24px; border:1px solid rgba(123,190,235,.18); background:radial-gradient(circle at 92% 16%,rgba(44,111,184,.21),transparent 39%),linear-gradient(130deg,rgba(22,49,74,.86),rgba(9,27,45,.86)); box-shadow:0 24px 85px rgba(0,0,0,.12); }
     .status-tag { display:inline-flex; align-items:center; gap:8px; border-radius:30px; padding:7px 12px; color:#d4eaff; background:rgba(105,159,222,.13); border:1px solid rgba(123,190,247,.2); font-size:11px; font-weight:800; }
-    .status-tag i { width:6px;height:6px;border-radius:100%;background:#70b8ff; }
+    .status-tag i { width:6px;height:6px;border-radius:100%;background:var(--mint);box-shadow:0 0 0 4px rgba(136,240,208,.11); }
+    .release-version { display:block; margin:0 0 11px; color:var(--cyan); letter-spacing:.12em; text-transform:uppercase; font-weight:850; font-size:10px; }
+    .release-version.secondary { margin-top:22px; color:#a6bcd0; }
+    .release-more { color:#9fc7d5; font-size:12px; margin:16px 0 0; line-height:1.7; }
+    .release-action { margin-top:20px; }
     .update-card h2 { margin:17px 0 16px; font-size:clamp(32px,4vw,48px); }
     .update-card p { max-width:525px; color:var(--muted); font-size:14px; line-height:1.85; }
     .release-list { margin:0; padding:0; list-style:none; display:grid; gap:13px; }
@@ -115,6 +127,7 @@
     .store-note.is-hidden { display:none; }
     @media (max-width: 930px) { .hero { grid-template-columns:1fr; padding:70px 0 70px; gap:34px; } .hero h1 { max-width:690px; } .hero-art { max-width:550px; width:100%; margin-inline:auto; } .features-grid { grid-template-columns:repeat(2,1fr); } .update-card { grid-template-columns:1fr; padding:34px; } .nav { gap:16px; } .header-inner { flex-wrap:wrap; padding:14px 0; } .site-header { height:auto; min-height:84px; } }
     @media (max-width: 620px) { .container { width:calc(100% - 34px); } .site-header { position:relative; } .brand { font-size:21px; } .nav { gap:12px 17px; } .nav a { font-size:12px; } .nav .nav-pill { padding:7px 11px; } .hero { padding:51px 0 55px; } .hero h1 { font-size:clamp(43px,11vw,61px); } .lead { font-size:15px; } .hero-art { padding:8px 0; } .player-panel { padding:19px; transform:none; } .eq-visual { padding:16px 12px 12px; } .eq-graph { gap:5px; } .eq-graph .bar { width:4px; } .panel-metrics { gap:8px; } .metric { padding:12px 9px; } .metric-value { font-size:18px; } .section { padding:65px 0; } .section-head { display:block; } .section-intro { margin-top:17px; } .features-grid { grid-template-columns:1fr; } .feature { min-height:0; } .update-card { padding:25px 20px; } .faq-section { padding-bottom:70px; } }
+    @media (max-width: 380px) { .brand-logo { width:38px; height:38px; border-radius:10px; } .release-title-row { gap:11px; } .release-logo { width:52px; height:52px; border-radius:13px; } .release-title-row h2 { font-size:clamp(27px,9vw,38px); } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; animation:none !important; } }
   </style>
 </head>
@@ -122,7 +135,7 @@
   <div class="backdrop" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="BassForge, ir al inicio"><span class="brand-emblem" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Bass<span>Forge</span></span></a>
+      <a class="brand" href="#inicio" aria-label="BassForge, ir al inicio"><img class="brand-logo" src="logo.jpeg" alt="" width="44" height="44" decoding="async"><span>Bass<span>Forge</span></span></a>
       <nav class="nav" aria-label="Navegación principal">
         <a href="#funciones">Funciones</a>
         <a href="#novedades">Novedades</a>
@@ -138,7 +151,7 @@
         <span class="eyebrow">Reproductor local · Android · Audio Lab</span>
         <h1 id="hero-title">Tu música.<br>Tu sonido.<br><span class="shine">A tu manera.</span></h1>
         <p class="lead">Escucha tu biblioteca local y personaliza tu experiencia con herramientas de audio, controles de graves y ambientes de sonido en una sola aplicación.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#funciones">Explorar BassForge <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#novedades">Conocer la versión 1.1.1 <span aria-hidden="true">→</span></a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#funciones">Explorar BassForge <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#novedades">Conocer la versión 1.1.2 <span aria-hidden="true">→</span></a></div>
         <p class="small-note">Distribución mediante Google Play · Este sitio es informativo</p>
       </div>
       <div class="hero-art">
@@ -167,22 +180,49 @@
       </div>
     </section>
     <section id="novedades" class="section update-section">
-      <div class="container"><div class="update-card"><div><span class="status-tag"><i aria-hidden="true"></i> PRÓXIMA ACTUALIZACIÓN</span><h2>BassForge <span class="shine">1.1.1</span></h2><p>Estamos preparando la siguiente versión para Google Play. Reúne nuevas posibilidades de escucha y mejoras para seguir personalizando tu música.</p><div class="availability"><span aria-hidden="true" style="font-size:19px">◷</span><div><strong>Publicación pendiente</strong><p>La versión 1.1.1 todavía no se anuncia como publicada en este sitio. La disponibilidad se confirmará una vez que aparezca en Google Play.</p></div></div></div>
-        <div><ul class="release-list"><li><span class="tick">✓</span><span><strong>Slowed</strong><br>Reproducción lenta con tres intensidades.</span></li><li><span class="tick">✓</span><span><strong>Filtro subsónico a 35 Hz</strong><br>Una nueva opción para personalizar el Control Sub.</span></li><li><span class="tick">✓</span><span><strong>Avisos de actualizaciones</strong><br>Consulta de versiones desde Acerca de BassForge.</span></li></ul></div>
-      </div></div>
+      <div class="container">
+        <div class="update-card">
+          <div>
+            <span class="status-tag"><i aria-hidden="true"></i> DISPONIBLE EN GOOGLE PLAY</span>
+            <div class="release-title-row"><img class="release-logo" src="logo.jpeg" alt="Logotipo oficial de BassForge" width="68" height="68" loading="lazy" decoding="async"><h2>BassForge <span class="shine">1.1.2</span></h2></div>
+            <p>La versión 1.1.2 corrige la comprobación y los avisos de nuevas actualizaciones. También conserva las mejoras de sonido y biblioteca incorporadas en la versión 1.1.1.</p>
+            <div class="availability">
+              <span aria-hidden="true" style="font-size:19px;color:var(--mint)">✓</span>
+              <div>
+                <strong>Versión actual · 1.1.2 (código 13)</strong>
+                <p>Publicada en Google Play. La distribución e instalación de actualizaciones se realiza exclusivamente desde la tienda.</p>
+              </div>
+            </div>
+            <a class="btn btn-primary store-link release-action" data-store-link target="_blank" rel="noopener noreferrer" href="#">Ver BassForge en Google Play <span aria-hidden="true">↗</span></a>
+            <p class="release-more">En desarrollo: soporte para salida de audio AUX de 3.5 mm. No está incluido en esta versión.</p>
+          </div>
+          <div>
+            <span class="release-version">Novedad de la versión 1.1.2</span>
+            <ul class="release-list">
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Avisos de actualizaciones corregidos</strong><br>La aplicación ya puede consultar su fuente oficial de versiones desde «Acerca de BassForge».</span></li>
+            </ul>
+            <span class="release-version secondary">Incorporado en la versión 1.1.1</span>
+            <ul class="release-list">
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Slowed</strong><br>Tres intensidades para escuchar música a menor velocidad y tono.</span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Filtro subsónico de 35 Hz</strong><br>Nueva frecuencia adicional, junto con las opciones de 25 y 30 Hz.</span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Biblioteca renovada</strong><br>Vistas y filtros mejorados para explorar artistas, álbumes y carpetas.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
     <section id="actualizaciones" class="section">
       <div class="container"><div class="section-head"><div><span class="eyebrow">Actualizaciones oficiales</span><h2>Al día, sin complicaciones</h2></div><p class="section-intro">Este sitio ofrece información de versiones. La instalación y actualización de BassForge se realiza mediante Google Play.</p></div>
-        <div class="availability" style="max-width:790px"><span aria-hidden="true" style="font-size:25px;color:var(--cyan)">↗</span><div><strong>¿Buscas BassForge en Google Play?</strong><p>BassForge ya está disponible en Google Play. La próxima actualización 1.1.1 aparecerá en la tienda cuando termine su publicación.</p><a class="btn btn-primary store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#" style="margin-top:16px">Abrir Google Play ↗</a><span class="store-note" data-store-note style="margin-top:12px">Ficha oficial verificada en Google Play</span></div></div>
+        <div class="availability" style="max-width:790px"><span aria-hidden="true" style="font-size:25px;color:var(--cyan)">↗</span><div><strong>¿Buscas BassForge en Google Play?</strong><p>BassForge 1.1.2 ya está disponible en Google Play. Comprueba las actualizaciones desde <strong>Ajustes → Acerca de BassForge → Buscar actualizaciones</strong>; la instalación se gestiona desde Google Play.</p><a class="btn btn-primary store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#" style="margin-top:16px">Abrir Google Play ↗</a><span class="store-note" data-store-note style="margin-top:12px">Ficha oficial verificada en Google Play</span></div></div>
       </div>
     </section>
     <section id="preguntas" class="section faq-section">
       <div class="container"><div class="section-head" style="justify-content:center;text-align:center"><div><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que debes saber</h2></div></div>
-        <div class="faqs"><details><summary>¿BassForge reproduce música sin conexión?</summary><p>BassForge está diseñado para reproducir música almacenada localmente. Las funciones de consulta de actualizaciones utilizan internet, pero no son necesarias para escuchar tu biblioteca local.</p></details><details><summary>¿Dónde se publican las actualizaciones?</summary><p>Por el momento, la distribución de BassForge se realiza únicamente mediante Google Play. Esta página es informativa y no ofrece descargas directas de APK.</p></details><details><summary>¿Qué es Audio Lab?</summary><p>Es el apartado de BassForge que reúne herramientas para personalizar el sonido, como ecualización, controles de graves, Concert Hall y Slowed.</p></details><details><summary>¿La página instala actualizaciones automáticamente?</summary><p>No. El sitio muestra información pública de versiones. La instalación y las actualizaciones de la aplicación se gestionan desde Google Play.</p></details></div>
+        <div class="faqs"><details><summary>¿BassForge reproduce música sin conexión?</summary><p>BassForge está diseñado para reproducir música almacenada localmente. Las funciones de consulta de actualizaciones utilizan internet, pero no son necesarias para escuchar tu biblioteca local.</p></details><details><summary>¿Dónde se publican las actualizaciones?</summary><p>Por el momento, la distribución de BassForge se realiza únicamente mediante Google Play. Esta página es informativa y no ofrece descargas directas de APK.</p></details><details><summary>¿Qué es Audio Lab?</summary><p>Es el apartado de BassForge que reúne herramientas para personalizar el sonido, como ecualización, controles de graves, Concert Hall y Slowed.</p></details><details><summary>¿Cómo compruebo si BassForge está actualizado?</summary><p>En BassForge, abre Ajustes → Acerca de BassForge → Buscar actualizaciones. La aplicación consulta el manifiesto oficial de versiones. Las nuevas versiones se instalan desde Google Play.</p></details><details><summary>¿La página instala actualizaciones automáticamente?</summary><p>No. El sitio muestra información pública de versiones. La instalación y las actualizaciones de la aplicación se gestionan desde Google Play.</p></details></div>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><span>© <span id="year">2026</span> BassForge · Sitio informativo oficial</span><div class="footer-links"><a href="#inicio">Volver arriba ↑</a></div></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><span class="footer-brand"><img class="footer-logo" src="logo.jpeg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>© <span id="year">2026</span> BassForge · Sitio informativo oficial</span></span><div class="footer-links"><a href="#inicio">Volver arriba ↑</a><a href="https://github.com/bassforgeapp-dsp/bassforge-updates" target="_blank" rel="noopener noreferrer">Repositorio del sitio ↗</a></div></div></footer>
   <script>
     "use strict";
     // Ficha pública oficial verificada de BassForge: DSP Music Player.
