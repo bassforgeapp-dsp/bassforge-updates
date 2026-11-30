@@ -1,8 +1,8 @@
 
 {
-  "versionCode": 12,
-  "versionName": "1.1.1",
-  "description": "Versión actual declarada de BassForge.",
+  "versionCode": 13,
+  "versionName": "1.1.2",
+  "description": "Corrección del sistema de búsqueda y avisos de actualizaciones de BassForge.",
   "url": "https://bassforgeapp-dsp.github.io/bassforge-updates/",
   "channel": "OFFICIAL_WEBSITE",
   "status": "PUBLISHED"
