@@ -1,8 +1,7 @@
-
 {
-  "versionCode": 13,
-  "versionName": "1.1.2",
-  "description": "Corrección del sistema de búsqueda y avisos de actualizaciones de BassForge.",
+  "versionCode": 14,
+  "versionName": "1.1.3",
+  "description": "Soporte DSP para salida auxiliar AUX de 3.5 mm, perfiles AUX exclusivos y predeterminados, y mejoras en la detección de conexiones.",
   "url": "https://bassforgeapp-dsp.github.io/bassforge-updates/",
   "channel": "OFFICIAL_WEBSITE",
   "status": "PUBLISHED"
