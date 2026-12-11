@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08121e">
-  <meta name="description" content="BassForge 1.1.4 disponible en Google Play. Nuevos temas de personalización, nueva pantalla de carga y mejoras en las notificaciones de actualizaciones.">
+  <meta name="description" content="BassForge 1.1.4 disponible en Google Play. Nuevos temas de personalización, nueva pantalla de carga y mejoras en las notificaciones de actualizaciones." data-i18n-attr="content:meta_description">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BassForge — Tu música, tu sonido">
-  <meta property="og:description" content="BassForge 1.1.4 ya disponible en Google Play. Nuevos temas de personalización, nueva pantalla de carga y mejoras en las notificaciones de actualizaciones.">
+  <meta property="og:title" content="BassForge — Tu música, tu sonido" data-i18n-attr="content:og_title">
+  <meta property="og:description" content="BassForge 1.1.4 ya disponible en Google Play. Nuevos temas de personalización, nueva pantalla de carga y mejoras en las notificaciones de actualizaciones." data-i18n-attr="content:og_description">
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <meta property="og:image" content="https://bassforgeapp-dsp.github.io/bassforge-updates/logo.jpeg">
   <link rel="canonical" href="https://bassforgeapp-dsp.github.io/bassforge-updates/">
   <meta property="og:url" content="https://bassforgeapp-dsp.github.io/bassforge-updates/">
-  <title>BassForge 1.1.4 — Tu música, tu sonido</title>
+  <title data-i18n="document_title">BassForge 1.1.4 — Tu música, tu sonido</title>
   <style>
     :root {
       color-scheme: dark;
@@ -32,7 +32,7 @@
     html { scroll-behavior: smooth; scroll-padding-top: 98px; }
     body { margin: 0; color: var(--text); background: var(--bg); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
     .backdrop { position: absolute; overflow: hidden; top: 0; inset-inline: 0; height: 880px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 540px 430px at 77% 28%, rgba(33,103,167,.25), transparent 78%), radial-gradient(ellipse 560px 440px at 17% 23%, rgba(40,78,155,.14), transparent 76%), linear-gradient(180deg,#0a192a 0%,#07111e 100%); }
     .backdrop::after { content: ""; position: absolute; inset: 0; opacity: .22; background-image: linear-gradient(rgba(121,174,218,.14) 1px, transparent 1px),linear-gradient(90deg, rgba(121,174,218,.14) 1px, transparent 1px); background-size: 78px 78px; mask-image: linear-gradient(to bottom, black, transparent 83%); }
     .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
@@ -51,6 +51,11 @@
     .nav a { font-size: 13px; font-weight: 650; color:#b8cbd9; text-decoration:none; transition:color .15s; }
     .nav a:hover { color:#fff; }
     .nav .nav-pill { padding: 10px 16px; border: 1px solid rgba(111,193,239,.3); border-radius: 99px; background:rgba(51,105,154,.12); color:#dcf4ff; }
+    .language-switcher { display:inline-flex; align-items:center; gap:3px; padding:4px; border:1px solid rgba(111,193,239,.3); border-radius:99px; background:rgba(51,105,154,.12); }
+    .language-globe { width:22px; text-align:center; color:#8edfff; font-size:15px; line-height:1; }
+    .language-option { border:0; border-radius:99px; padding:5px 8px; color:#a9c9de; background:transparent; cursor:pointer; font:inherit; font-size:11px; font-weight:800; letter-spacing:.04em; }
+    .language-option:hover { color:#fff; }
+    .language-option[aria-pressed="true"] { color:#08233c; background:linear-gradient(115deg,#65e5ff,#6fa9ff); }
     .eyebrow { display:inline-flex; align-items:center; gap: 8px; font-weight: 800; font-size: 11px; letter-spacing:.14em; text-transform:uppercase; color:#7ad7f8; }
     .eyebrow::before { content:""; display:block; width:7px; height:7px; background:#61ddff; box-shadow:0 0 0 5px rgba(75,183,241,.12); border-radius:100%; }
     .hero { display:grid; grid-template-columns:1fr 1.03fr; align-items:center; gap:64px; padding:100px 0 106px; min-height:610px; }
@@ -126,7 +131,7 @@
     .store-note { display:inline-flex; align-items:center; color:#a9c9de; font-size:12px; font-weight:650; }
     .store-note.is-hidden { display:none; }
     @media (max-width: 930px) { .hero { grid-template-columns:1fr; padding:70px 0 70px; gap:34px; } .hero h1 { max-width:690px; } .hero-art { max-width:550px; width:100%; margin-inline:auto; } .features-grid { grid-template-columns:repeat(2,1fr); } .update-card { grid-template-columns:1fr; padding:34px; } .nav { gap:16px; } .header-inner { flex-wrap:wrap; padding:14px 0; } .site-header { height:auto; min-height:84px; } }
-    @media (max-width: 620px) { .container { width:calc(100% - 34px); } .site-header { position:relative; } .brand { font-size:21px; } .nav { gap:12px 17px; } .nav a { font-size:12px; } .nav .nav-pill { padding:7px 11px; } .hero { padding:51px 0 55px; } .hero h1 { font-size:clamp(43px,11vw,61px); } .lead { font-size:15px; } .hero-art { padding:8px 0; } .player-panel { padding:19px; transform:none; } .eq-visual { padding:16px 12px 12px; } .eq-graph { gap:5px; } .eq-graph .bar { width:4px; } .panel-metrics { gap:8px; } .metric { padding:12px 9px; } .metric-value { font-size:18px; } .section { padding:65px 0; } .section-head { display:block; } .section-intro { margin-top:17px; } .features-grid { grid-template-columns:1fr; } .feature { min-height:0; } .update-card { padding:25px 20px; } .faq-section { padding-bottom:70px; } }
+    @media (max-width: 620px) { .container { width:calc(100% - 34px); } .site-header { position:relative; } .brand { font-size:21px; } .nav { gap:12px 17px; } .nav a { font-size:12px; } .nav .nav-pill { padding:7px 11px; } .language-switcher { padding:3px; } .language-option { padding:5px 7px; } .hero { padding:51px 0 55px; } .hero h1 { font-size:clamp(43px,11vw,61px); } .lead { font-size:15px; } .hero-art { padding:8px 0; } .player-panel { padding:19px; transform:none; } .eq-visual { padding:16px 12px 12px; } .eq-graph { gap:5px; } .eq-graph .bar { width:4px; } .panel-metrics { gap:8px; } .metric { padding:12px 9px; } .metric-value { font-size:18px; } .section { padding:65px 0; } .section-head { display:block; } .section-intro { margin-top:17px; } .features-grid { grid-template-columns:1fr; } .feature { min-height:0; } .update-card { padding:25px 20px; } .faq-section { padding-bottom:70px; } }
     @media (max-width: 380px) { .brand-logo { width:38px; height:38px; border-radius:10px; } .release-title-row { gap:11px; } .release-logo { width:52px; height:52px; border-radius:13px; } .release-title-row h2 { font-size:clamp(27px,9vw,38px); } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; animation:none !important; } }
   </style>
@@ -134,48 +139,53 @@
 <body>
   <div class="backdrop" aria-hidden="true"></div>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="BassForge, ir al inicio"><img class="brand-logo" src="logo.jpeg" alt="" width="44" height="44" decoding="async"><span>Bass<span>Forge</span></span></a>
-      <nav class="nav" aria-label="Navegación principal">
-        <a href="#funciones">Funciones</a>
-        <a href="#novedades">Novedades</a>
-        <a href="#actualizaciones">Actualizaciones</a>
-        <a href="#preguntas">Preguntas</a>
-        <a class="nav-pill store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#">Google Play ↗</a>
+     <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="BassForge, ir al inicio" data-i18n-attr="aria-label:brand_aria"><img class="brand-logo" src="logo.jpeg" alt="" width="44" height="44" decoding="async"><span>Bass<span>Forge</span></span></a>
+      <nav class="nav" aria-label="Navegación principal" data-i18n-attr="aria-label:nav_aria">
+        <a href="#funciones" data-i18n="nav_functions">Funciones</a>
+        <a href="#novedades" data-i18n="nav_news">Novedades</a>
+        <a href="#actualizaciones" data-i18n="nav_updates">Actualizaciones</a>
+        <a href="#preguntas" data-i18n="nav_faq">Preguntas</a>
+        <a class="nav-pill store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#" data-i18n="play_link">Google Play ↗</a>
+        <div class="language-switcher" role="group" aria-label="Idioma" data-i18n-attr="aria-label:language_selector">
+          <span class="language-globe" aria-hidden="true">◎</span>
+          <button type="button" class="language-option" data-language="es" aria-pressed="true" aria-label="Cambiar idioma a español" data-i18n-attr="aria-label:language_es">ES</button>
+          <button type="button" class="language-option" data-language="en" aria-pressed="false" aria-label="Cambiar idioma a inglés" data-i18n-attr="aria-label:language_en">EN</button>
+        </div>
       </nav>
     </div>
   </header>
   <main id="inicio">
     <section class="container hero" aria-labelledby="hero-title">
       <div>
-        <span class="eyebrow">Reproductor local · Android · Audio Lab</span>
-        <h1 id="hero-title">Tu música.<br>Tu sonido.<br><span class="shine">A tu manera.</span></h1>
-        <p class="lead">Escucha tu biblioteca local y personaliza tu experiencia con herramientas de audio, controles de graves y ambientes de sonido en una sola aplicación.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#funciones">Explorar BassForge <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#novedades">Conocer la versión 1.1.4 <span aria-hidden="true">→</span></a></div>
-        <p class="small-note">Distribución mediante Google Play · Este sitio es informativo</p>
+        <span class="eyebrow" data-i18n="hero_eyebrow">Reproductor local · Android · Audio Lab</span>
+        <h1 id="hero-title"><span data-i18n="hero_line_1">Tu música.</span><br><span data-i18n="hero_line_2">Tu sonido.</span><br><span class="shine" data-i18n="hero_line_3">A tu manera.</span></h1>
+        <p class="lead" data-i18n="hero_lead">Escucha tu biblioteca local y personaliza tu experiencia con herramientas de audio, controles de graves y ambientes de sonido en una sola aplicación.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#funciones"><span data-i18n="hero_explore">Explorar BassForge</span> <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#novedades"><span data-i18n="hero_version">Conocer la versión 1.1.4</span> <span aria-hidden="true">→</span></a></div>
+        <p class="small-note" data-i18n="hero_note">Distribución mediante Google Play · Este sitio es informativo</p>
       </div>
       <div class="hero-art">
-        <div class="player-panel" aria-label="Ilustración conceptual de Audio Lab y sus controles de sonido" role="img">
-          <div class="panel-top"><span>AUDIO LAB / BASSFORGE</span><span class="panel-chip">DSP</span></div>
-          <div class="eq-visual"><div class="eq-labels"><span>ECUALIZACIÓN</span><span>PERSONALIZA TU SONIDO</span></div>
+        <div class="player-panel" aria-label="Ilustración conceptual de Audio Lab y sus controles de sonido" data-i18n-attr="aria-label:hero_art_aria" role="img">
+          <div class="panel-top"><span data-i18n="panel_title">AUDIO LAB / BASSFORGE</span><span class="panel-chip">DSP</span></div>
+          <div class="eq-visual"><div class="eq-labels"><span data-i18n="equalizer_label">ECUALIZACIÓN</span><span data-i18n="equalizer_customize">PERSONALIZA TU SONIDO</span></div>
             <div class="eq-graph" aria-hidden="true">
               <span class="bar" style="--h:24px;--opacity:.6"></span><span class="bar" style="--h:42px"></span><span class="bar" style="--h:66px"></span><span class="bar" style="--h:88px"></span><span class="bar" style="--h:111px"></span><span class="bar" style="--h:82px"></span><span class="bar" style="--h:58px"></span><span class="bar" style="--h:41px"></span><span class="bar" style="--h:69px"></span><span class="bar" style="--h:93px"></span><span class="bar" style="--h:74px"></span><span class="bar" style="--h:48px"></span><span class="bar" style="--h:29px;--opacity:.65"></span><span class="bar" style="--h:54px"></span><span class="bar" style="--h:86px"></span><span class="bar" style="--h:103px"></span><span class="bar" style="--h:78px"></span><span class="bar" style="--h:47px"></span><span class="bar" style="--h:29px;--opacity:.65"></span>
-            </div><div class="eq-labels"><span>BAJOS</span><span>MEDIOS</span><span>AGUDOS</span></div>
+            </div><div class="eq-labels"><span data-i18n="equalizer_bass">BAJOS</span><span data-i18n="equalizer_mids">MEDIOS</span><span data-i18n="equalizer_treble">AGUDOS</span></div>
           </div>
-          <div class="panel-metrics"><div class="metric"><span class="metric-label">SLOWED</span><span class="metric-value">0.85<span>×</span></span></div><div class="metric"><span class="metric-label">SUBSÓNICO</span><span class="metric-value">35<span> Hz</span></span></div><div class="metric"><span class="metric-label">AMBIENTE</span><span class="metric-value" style="font-size:15px;margin-top:8px">Hall</span></div></div>
-          <div class="sub-line"><span>Perfiles personalizados</span><b>Audio · DSP · Ambiente</b></div>
-        </div><span class="hero-caption">Representación conceptual · No es una captura de la aplicación</span>
+          <div class="panel-metrics"><div class="metric"><span class="metric-label" data-i18n="metric_slowed">SLOWED</span><span class="metric-value">0.85<span>×</span></span></div><div class="metric"><span class="metric-label" data-i18n="metric_subsonic">SUBSÓNICO</span><span class="metric-value">35<span> Hz</span></span></div><div class="metric"><span class="metric-label" data-i18n="metric_ambience">AMBIENTE</span><span class="metric-value" data-i18n="metric_hall" style="font-size:15px;margin-top:8px">Hall</span></div></div>
+          <div class="sub-line"><span data-i18n="custom_profiles">Perfiles personalizados</span><b data-i18n="profile_detail">Audio · DSP · Ambiente</b></div>
+        </div><span class="hero-caption" data-i18n="hero_caption">Representación conceptual · No es una captura de la aplicación</span>
       </div>
     </section>
     <section id="funciones" class="section">
-      <div class="container"><div class="section-head"><div><span class="eyebrow">Funciones</span><h2>Más control sobre tu audio</h2></div><p class="section-intro">Una biblioteca local con herramientas para adaptar el sonido a tus preferencias.</p></div>
+      <div class="container"><div class="section-head"><div><span class="eyebrow" data-i18n="features_eyebrow">Funciones</span><h2 data-i18n="features_title">Más control sobre tu audio</h2></div><p class="section-intro" data-i18n="features_intro">Una biblioteca local con herramientas para adaptar el sonido a tus preferencias.</p></div>
         <div class="features-grid">
-          <article class="feature"><div class="feature-ico" aria-hidden="true">EQ</div><h3>Ecualizador</h3><p>Ajusta las bandas de frecuencia y adapta el carácter de tu música desde Audio Lab.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">SUB</div><h3>Control Sub</h3><p>Gestiona los graves y el filtro subsónico con opciones de 25, 30 y 35 Hz.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">CH</div><h3>Concert Hall</h3><p>Agrega una sensación de ambiente y reverberación a tu reproducción.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">0.85</div><h3>Slowed</h3><p>Escucha a una velocidad y un tono más bajos con tres intensidades seleccionables.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">♪</div><h3>Biblioteca local</h3><p>Organiza y reproduce la música almacenada en tu dispositivo Android.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">AUX</div><h3>Bluetooth y AUX</h3><p>Personaliza el sonido por Bluetooth o mediante auriculares y dispositivos AUX de 3.5 mm, con perfiles independientes para salida auxiliar.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">EQ</div><h3 data-i18n="feature_equalizer_title">Ecualizador</h3><p data-i18n="feature_equalizer_description">Ajusta las bandas de frecuencia y adapta el carácter de tu música desde Audio Lab.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">SUB</div><h3 data-i18n="feature_sub_title">Control Sub</h3><p data-i18n="feature_sub_description">Gestiona los graves y el filtro subsónico con opciones de 25, 30 y 35 Hz.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">CH</div><h3 data-i18n="feature_concert_title">Concert Hall</h3><p data-i18n="feature_concert_description">Agrega una sensación de ambiente y reverberación a tu reproducción.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">0.85</div><h3 data-i18n="feature_slowed_title">Slowed</h3><p data-i18n="feature_slowed_description">Escucha a una velocidad y un tono más bajos con tres intensidades seleccionables.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">♪</div><h3 data-i18n="feature_library_title">Biblioteca local</h3><p data-i18n="feature_library_description">Organiza y reproduce la música almacenada en tu dispositivo Android.</p></article>
+          <article class="feature"><div class="feature-ico" aria-hidden="true">AUX</div><h3 data-i18n="feature_bluetooth_title">Bluetooth y AUX</h3><p data-i18n="feature_bluetooth_description">Personaliza el sonido por Bluetooth o mediante auriculares y dispositivos AUX de 3.5 mm, con perfiles independientes para salida auxiliar.</p></article>
         </div>
       </div>
     </section>
@@ -183,53 +193,53 @@
       <div class="container">
         <div class="update-card">
           <div>
-            <span class="status-tag"><i aria-hidden="true"></i> DISPONIBLE EN GOOGLE PLAY</span>
-            <div class="release-title-row"><img class="release-logo" src="logo.jpeg" alt="Logotipo oficial de BassForge" width="68" height="68" loading="lazy" decoding="async"><h2>BassForge <span class="shine">1.1.4</span></h2></div>
-            <p>La versión 1.1.4 incorpora nuevos temas de personalización, una nueva pantalla de carga y mejoras en el sistema de notificaciones de actualizaciones.</p>
+            <span class="status-tag"><i aria-hidden="true"></i> <span data-i18n="status_available">DISPONIBLE EN GOOGLE PLAY</span></span>
+            <div class="release-title-row"><img class="release-logo" src="logo.jpeg" alt="Logotipo oficial de BassForge" data-i18n-attr="alt:logo_alt" width="68" height="68" loading="lazy" decoding="async"><h2>BassForge <span class="shine">1.1.4</span></h2></div>
+            <p data-i18n="release_description">La versión 1.1.4 incorpora nuevos temas de personalización, una nueva pantalla de carga y mejoras en el sistema de notificaciones de actualizaciones.</p>
             <div class="availability">
               <span aria-hidden="true" style="font-size:19px;color:var(--mint)">✓</span>
               <div>
-                <strong>Versión actual · 1.1.4</strong>
-                <p>Publicada en Google Play. La distribución e instalación de actualizaciones se realiza exclusivamente desde la tienda.</p>
+                <strong data-i18n="current_version">Versión actual · 1.1.4</strong>
+                <p data-i18n="published_description">Publicada en Google Play. La distribución e instalación de actualizaciones se realiza exclusivamente desde la tienda.</p>
               </div>
             </div>
-            <a class="btn btn-primary store-link release-action" data-store-link target="_blank" rel="noopener noreferrer" href="#">Ver BassForge en Google Play <span aria-hidden="true">↗</span></a>
-            <p class="release-more">Disponible ahora: nuevos temas de personalización, nueva pantalla de carga y mejoras en las notificaciones de actualizaciones.</p>
-            <p class="release-more" lang="en"><strong>English:</strong> New customization themes. New loading screen. Improvements to the update notification system.</p>
+            <a class="btn btn-primary store-link release-action" data-store-link target="_blank" rel="noopener noreferrer" href="#"><span data-i18n="release_play">Ver BassForge en Google Play</span> <span aria-hidden="true">↗</span></a>
+            <p class="release-more" data-i18n="release_more">Disponible ahora: nuevos temas de personalización, nueva pantalla de carga y mejoras en las notificaciones de actualizaciones.</p>
           </div>
           <div>
-            <span class="release-version">Novedades de la versión 1.1.4</span>
+            <span class="release-version" data-i18n="release_news">Novedades de la versión 1.1.4</span>
             <ul class="release-list">
-              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Nuevos temas de personalización</strong><br>Elige entre nuevas variantes visuales para adaptar BassForge a tu estilo.</span></li>
-              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Nueva pantalla de carga</strong><br>Una experiencia de inicio renovada con la identidad Dark Aurora.</span></li>
-              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Mejoras en las notificaciones</strong><br>Avisos de actualización más claros y controlados desde BassForge.</span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="release_114_title_1">Nuevos temas de personalización</strong><br><span data-i18n="release_114_description_1">Elige entre nuevas variantes visuales para adaptar BassForge a tu estilo.</span></span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="release_114_title_2">Nueva pantalla de carga</strong><br><span data-i18n="release_114_description_2">Una experiencia de inicio renovada con la identidad Dark Aurora.</span></span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="release_114_title_3">Mejoras en las notificaciones</strong><br><span data-i18n="release_114_description_3">Avisos de actualización más claros y controlados desde BassForge.</span></span></li>
             </ul>
-            <span class="release-version secondary">Versión anterior · versión 1.1.3</span>
+            <span class="release-version secondary" data-i18n="history_113_label">Versión anterior · versión 1.1.3</span>
             <ul class="release-list">
-              <li><span class="tick" aria-hidden="true">✓</span><span><strong>DSP también por AUX de 3.5 mm</strong><br>Procesa el audio en auriculares y dispositivos cableados compatibles, además de Bluetooth.</span></li>
-              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Perfiles exclusivos para salida auxiliar</strong><br>Crea y administra configuraciones AUX independientes de tus perfiles generales y Bluetooth.</span></li>
-              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Predeterminado y nombre opcional</strong><br>Elige un perfil AUX favorito y añade un nombre descriptivo para reconocerlo fácilmente.</span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="history_113_title_1">DSP también por AUX de 3.5 mm</strong><br><span data-i18n="history_113_description_1">Procesa el audio en auriculares y dispositivos cableados compatibles, además de Bluetooth.</span></span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="history_113_title_2">Perfiles exclusivos para salida auxiliar</strong><br><span data-i18n="history_113_description_2">Crea y administra configuraciones AUX independientes de tus perfiles generales y Bluetooth.</span></span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="history_113_title_3">Predeterminado y nombre opcional</strong><br><span data-i18n="history_113_description_3">Elige un perfil AUX favorito y añade un nombre descriptivo para reconocerlo fácilmente.</span></span></li>
             </ul>
-            <span class="release-version secondary">Mejora anterior · versión 1.1.2</span>
+            <span class="release-version secondary" data-i18n="history_112_label">Mejora anterior · versión 1.1.2</span>
             <ul class="release-list">
-              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Consulta de actualizaciones</strong><br>Comprobación y avisos desde «Acerca de BassForge», usando la fuente oficial de versiones.</span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="history_112_title">Consulta de actualizaciones</strong><br><span data-i18n="history_112_description">Comprobación y avisos desde «Acerca de BassForge», usando la fuente oficial de versiones.</span></span></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
     <section id="actualizaciones" class="section">
-      <div class="container"><div class="section-head"><div><span class="eyebrow">Actualizaciones oficiales</span><h2>Al día, sin complicaciones</h2></div><p class="section-intro">Este sitio ofrece información de versiones. La instalación y actualización de BassForge se realiza mediante Google Play.</p></div>
-        <div class="availability" style="max-width:790px"><span aria-hidden="true" style="font-size:25px;color:var(--cyan)">↗</span><div><strong>¿Buscas BassForge en Google Play?</strong><p>BassForge 1.1.4 ya está disponible en Google Play. Comprueba las actualizaciones desde <strong>Ajustes → Acerca de BassForge → Buscar actualizaciones</strong>; la instalación se gestiona desde Google Play.</p><a class="btn btn-primary store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#" style="margin-top:16px">Abrir Google Play ↗</a><span class="store-note" data-store-note style="margin-top:12px">Ficha oficial verificada en Google Play</span></div></div>
+      <div class="container"><div class="section-head"><div><span class="eyebrow" data-i18n="updates_eyebrow">Actualizaciones oficiales</span><h2 data-i18n="updates_title">Al día, sin complicaciones</h2></div><p class="section-intro" data-i18n="updates_intro">Este sitio ofrece información de versiones. La instalación y actualización de BassForge se realiza mediante Google Play.</p></div>
+        <div class="availability" style="max-width:790px"><span aria-hidden="true" style="font-size:25px;color:var(--cyan)">↗</span><div><strong data-i18n="updates_play_question">¿Buscas BassForge en Google Play?</strong><p><span data-i18n="updates_available_prefix">BassForge 1.1.4 ya está disponible en Google Play. Comprueba las actualizaciones desde</span> <strong data-i18n="updates_settings_path">Ajustes → Acerca de BassForge → Buscar actualizaciones</strong><span data-i18n="updates_available_suffix">; la instalación se gestiona desde Google Play.</span></p><a class="btn btn-primary store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#" style="margin-top:16px"><span data-i18n="updates_open_play">Abrir Google Play</span> ↗</a><span class="store-note" data-store-note style="margin-top:12px" data-i18n="updates_verified">Ficha oficial verificada en Google Play</span></div></div>
       </div>
     </section>
     <section id="preguntas" class="section faq-section">
-      <div class="container"><div class="section-head" style="justify-content:center;text-align:center"><div><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que debes saber</h2></div></div>
-        <div class="faqs"><details><summary>¿BassForge reproduce música sin conexión?</summary><p>BassForge está diseñado para reproducir música almacenada localmente. Las funciones de consulta de actualizaciones utilizan internet, pero no son necesarias para escuchar tu biblioteca local.</p></details><details><summary>¿Dónde se publican las actualizaciones?</summary><p>Por el momento, la distribución de BassForge se realiza únicamente mediante Google Play. Esta página es informativa y no ofrece descargas directas de APK.</p></details><details><summary>¿Qué es Audio Lab?</summary><p>Es el apartado de BassForge que reúne herramientas para personalizar el sonido, como ecualización, controles de graves, Concert Hall y Slowed.</p></details><details><summary>¿Cómo compruebo si BassForge está actualizado?</summary><p>En BassForge, abre Ajustes → Acerca de BassForge → Buscar actualizaciones. La aplicación consulta el manifiesto oficial de versiones. Las nuevas versiones se instalan desde Google Play.</p></details><details><summary>¿La página instala actualizaciones automáticamente?</summary><p>No. El sitio muestra información pública de versiones. La instalación y las actualizaciones de la aplicación se gestionan desde Google Play.</p></details><details><summary>¿Puedo usar el DSP con auriculares AUX?</summary><p>Sí. BassForge admite dispositivos de audio compatibles mediante AUX de 3.5 mm. Puedes crear perfiles exclusivos para esta salida y elegir uno como predeterminado. La autorización del procesamiento depende de la salida de audio efectiva.</p></details></div>
+      <div class="container"><div class="section-head" style="justify-content:center;text-align:center"><div><span class="eyebrow" data-i18n="faq_eyebrow">Preguntas frecuentes</span><h2 data-i18n="faq_title">Lo que debes saber</h2></div></div>
+        <div class="faqs"><details><summary data-i18n="faq_1_question">¿BassForge reproduce música sin conexión?</summary><p data-i18n="faq_1_answer">BassForge está diseñado para reproducir música almacenada localmente. Las funciones de consulta de actualizaciones utilizan internet, pero no son necesarias para escuchar tu biblioteca local.</p></details><details><summary data-i18n="faq_2_question">¿Dónde se publican las actualizaciones?</summary><p data-i18n="faq_2_answer">Por el momento, la distribución de BassForge se realiza únicamente mediante Google Play. Esta página es informativa y no ofrece descargas directas de APK.</p></details><details><summary data-i18n="faq_3_question">¿Qué es Audio Lab?</summary><p data-i18n="faq_3_answer">Es el apartado de BassForge que reúne herramientas para personalizar el sonido, como ecualización, controles de graves, Concert Hall y Slowed.</p></details><details><summary data-i18n="faq_4_question">¿Cómo compruebo si BassForge está actualizado?</summary><p data-i18n="faq_4_answer">En BassForge, abre Ajustes → Acerca de BassForge → Buscar actualizaciones. La aplicación consulta el manifiesto oficial de versiones. Las nuevas versiones se instalan desde Google Play.</p></details><details><summary data-i18n="faq_5_question">¿La página instala actualizaciones automáticamente?</summary><p data-i18n="faq_5_answer">No. El sitio muestra información pública de versiones. La instalación y las actualizaciones de la aplicación se gestionan desde Google Play.</p></details><details><summary data-i18n="faq_6_question">¿Puedo usar el DSP con auriculares AUX?</summary><p data-i18n="faq_6_answer">Sí. BassForge admite dispositivos de audio compatibles mediante AUX de 3.5 mm. Puedes crear perfiles exclusivos para esta salida y elegir uno como predeterminado. La autorización del procesamiento depende de la salida de audio efectiva.</p></details></div>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><span class="footer-brand"><img class="footer-logo" src="logo.jpeg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>© <span id="year">2026</span> BassForge · Sitio informativo oficial</span></span><div class="footer-links"><a href="#inicio">Volver arriba ↑</a></div></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><span class="footer-brand"><img class="footer-logo" src="logo.jpeg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>© <span id="year">2026</span> <span data-i18n="footer_label">BassForge · Sitio informativo oficial</span></span></span><div class="footer-links"><a href="#inicio" data-i18n="footer_top">Volver arriba ↑</a></div></div></footer>
+  <script src="i18n.js" defer></script>
   <script>
     "use strict";
     // Ficha pública oficial verificada de BassForge: DSP Music Player.
