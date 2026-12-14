@@ -13,186 +13,235 @@
   <link rel="canonical" href="https://bassforgeapp-dsp.github.io/bassforge-updates/">
   <meta property="og:url" content="https://bassforgeapp-dsp.github.io/bassforge-updates/">
   <title data-i18n="document_title">BassForge 1.1.4 — Tu música, tu sonido</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07111e;
-      --bg2: #0c1b2c;
-      --surface: rgba(16, 35, 53, .78);
-      --surface-solid: #102438;
-      --line: rgba(134, 181, 211, .14);
-      --text: #f2f9ff;
-      --muted: #9bb1c3;
-      --cyan: #5bdbff;
-      --blue: #5d92ff;
-      --mint: #88f0d0;
-      --max: 1140px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 98px; }
-    body { margin: 0; color: var(--text); background: var(--bg); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
-    .backdrop { position: absolute; overflow: hidden; top: 0; inset-inline: 0; height: 880px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 540px 430px at 77% 28%, rgba(33,103,167,.25), transparent 78%), radial-gradient(ellipse 560px 440px at 17% 23%, rgba(40,78,155,.14), transparent 76%), linear-gradient(180deg,#0a192a 0%,#07111e 100%); }
-    .backdrop::after { content: ""; position: absolute; inset: 0; opacity: .22; background-image: linear-gradient(rgba(121,174,218,.14) 1px, transparent 1px),linear-gradient(90deg, rgba(121,174,218,.14) 1px, transparent 1px); background-size: 78px 78px; mask-image: linear-gradient(to bottom, black, transparent 83%); }
-    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
-    .site-header { height: 84px; display: flex; align-items: center; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(168,201,231,.09); background: rgba(7,17,30,.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 850; letter-spacing: -.04em; font-size: 24px; white-space: nowrap; }
-    /* Logotipo oficial: se reutiliza el archivo logo.jpeg de la raíz de GitHub Pages. */
-    .brand-logo { display:block; width:44px; height:44px; flex:none; object-fit:cover; border-radius:12px; border:1px solid rgba(139,220,252,.24); box-shadow:0 8px 24px rgba(0,0,0,.25); background:#090909; }
-    .release-title-row { display:flex; align-items:center; gap:17px; margin-top:16px; }
-    .release-title-row h2 { margin:0; }
-    .release-logo { display:block; width:68px; height:68px; object-fit:cover; flex:none; border-radius:17px; border:1px solid rgba(123,190,235,.28); background:#090909; }
-    .footer-brand { display:inline-flex; align-items:center; gap:10px; }
-    .footer-logo { display:block; width:28px; height:28px; object-fit:cover; border-radius:7px; background:#090909; }
-    .brand span:last-child span { color: var(--cyan); }
-    .nav { display:flex; flex-wrap:wrap; align-items:center; gap: 26px; }
-    .nav a { font-size: 13px; font-weight: 650; color:#b8cbd9; text-decoration:none; transition:color .15s; }
-    .nav a:hover { color:#fff; }
-    .nav .nav-pill { padding: 10px 16px; border: 1px solid rgba(111,193,239,.3); border-radius: 99px; background:rgba(51,105,154,.12); color:#dcf4ff; }
-    .language-switcher { display:inline-flex; align-items:center; gap:3px; padding:4px; border:1px solid rgba(111,193,239,.3); border-radius:99px; background:rgba(51,105,154,.12); }
-    .language-globe { width:22px; text-align:center; color:#8edfff; font-size:15px; line-height:1; }
-    .language-option { border:0; border-radius:99px; padding:5px 8px; color:#a9c9de; background:transparent; cursor:pointer; font:inherit; font-size:11px; font-weight:800; letter-spacing:.04em; }
-    .language-option:hover { color:#fff; }
-    .language-option[aria-pressed="true"] { color:#08233c; background:linear-gradient(115deg,#65e5ff,#6fa9ff); }
-    .eyebrow { display:inline-flex; align-items:center; gap: 8px; font-weight: 800; font-size: 11px; letter-spacing:.14em; text-transform:uppercase; color:#7ad7f8; }
-    .eyebrow::before { content:""; display:block; width:7px; height:7px; background:#61ddff; box-shadow:0 0 0 5px rgba(75,183,241,.12); border-radius:100%; }
-    .hero { display:grid; grid-template-columns:1fr 1.03fr; align-items:center; gap:64px; padding:100px 0 106px; min-height:610px; }
-    .hero h1 { font-size: clamp(46px, 5.2vw, 74px); line-height:1.045; letter-spacing:-.068em; font-weight: 850; margin:22px 0 25px; max-width: 640px; }
-    .shine { background:linear-gradient(100deg, #91ecff 10%, #57bdff 57%, #8d9cfc 100%); background-clip:text; -webkit-background-clip:text; color:transparent; }
-    .lead { font-size:17px; color:var(--muted); max-width:525px; line-height:1.8; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:36px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; font-weight:800; font-size:13px; text-decoration:none; min-height:47px; padding:12px 19px; border-radius:12px; transition:transform .16s, border-color .16s, filter .16s; }
-    .btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
-    .btn-primary { background:linear-gradient(115deg,#65e5ff,#6fa9ff); color:#08233c; box-shadow:0 12px 34px rgba(39,143,210,.19); }
-    .btn-outline { border:1px solid rgba(145,187,224,.24); background:rgba(14,33,50,.64); color:#dbefff; }
-    .small-note { color:#8aa8bd; font-size:12px; margin-top:26px; }
-    .hero-art { position:relative; padding:30px 3px 23px; isolation:isolate; }
-    .hero-art::before { content:""; position:absolute; inset:5% 5% 0; border-radius:50%; filter:blur(65px); z-index:-1; background:radial-gradient(circle,rgba(27,163,226,.24),rgba(18,77,164,.13) 48%,transparent 75%); }
-    .player-panel { max-width:490px; margin:auto; padding:27px 26px 24px; background:linear-gradient(155deg,rgba(25,54,78,.96),rgba(10,29,47,.94)); border:1px solid rgba(146,215,251,.21); border-radius:25px; box-shadow:0 31px 90px rgba(1,8,19,.43), inset 0 1px 0 rgba(236,252,255,.08); transform:rotate(-2deg); }
-    .panel-top { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#cbe1ef; font-size:11px; font-weight:850; letter-spacing:.1em; }
-    .panel-chip { background:rgba(111,232,214,.1); border:1px solid rgba(111,232,214,.27); color:#a7f6e5; border-radius:30px; padding:5px 10px; letter-spacing:.05em; font-size:10px; }
-    .eq-visual { margin-top:22px; padding:23px 20px 14px; border-radius:18px; border:1px solid rgba(167,213,245,.09); background:linear-gradient(180deg,rgba(12,31,50,.85),rgba(11,32,52,.56)); }
-    .eq-labels { display:flex; justify-content:space-between; color:#8eb1c8; font-size:10px; letter-spacing:.06em; }
-    .eq-graph { height:130px; display:flex; align-items:center; justify-content:center; gap:7px; margin:7px 0 10px; position:relative; }
-    .eq-graph::before { content:""; position:absolute; height:1px; left:0; right:0; top:50%; background:rgba(110,167,200,.2); }
-    .eq-graph .bar { width:5px; height:var(--h); border-radius:5px; background:linear-gradient(0deg,#315fa3,#43bfe6 65%,#8aeeff); opacity:var(--opacity,1); box-shadow:0 0 10px rgba(74,199,237,.13); }
-    .panel-metrics { display:flex; justify-content:space-between; gap:14px; margin-top:20px; }
-    .metric { flex:1; min-width:0; padding:14px; border-radius:13px; background:rgba(91,160,199,.09); border:1px solid rgba(148,202,235,.1); }
-    .metric-label { display:block; color:#8aaec6; font-size:9px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
-    .metric-value { display:block; color:#e4f8ff; font-size:21px; font-weight:850; margin-top:2px; letter-spacing:-.04em; }
-    .metric-value span { font-size:11px; font-weight:600; color:#85cde4; }
-    .sub-line { display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(151,201,230,.11); padding-top:18px; margin-top:22px; font-size:12px; font-weight:760; color:#e5f5ff; }
-    .sub-line b { color:#8fe8ff; font-weight:850; }
-    .hero-caption { display:block; text-align:center; font-size:11px; color:#7194aa; margin-top:21px; }
-    section { scroll-margin-top:110px; }
-    .section { padding:85px 0; }
-    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:34px; }
-    .section h2 { margin:13px 0 0; line-height:1.15; font-size:clamp(30px,3.8vw,45px); letter-spacing:-.052em; }
-    .section-intro { color:var(--muted); font-size:15px; max-width:410px; line-height:1.8; margin:0; }
-    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
-    .feature { min-height:214px; padding:26px; border:1px solid var(--line); border-radius:19px; background:linear-gradient(145deg,rgba(18,43,64,.8),rgba(11,27,43,.65)); transition:transform .17s,border-color .17s; }
-    .feature:hover { transform:translateY(-4px); border-color:rgba(114,207,242,.32); }
-    .feature-ico { width:41px; height:41px; display:flex; align-items:center; justify-content:center; border-radius:12px; font-size:14px; letter-spacing:-.06em; font-weight:900; color:#b4f0ff; background:linear-gradient(135deg,rgba(50,134,185,.32),rgba(37,76,153,.23)); border:1px solid rgba(95,181,237,.19); }
-    .feature h3 { font-size:17px; letter-spacing:-.02em; margin:20px 0 7px; }
-    .feature p { color:var(--muted); font-size:13px; line-height:1.8; margin:0; }
-    .update-section { position:relative; background:linear-gradient(180deg,rgba(14,32,49,.61),rgba(9,24,41,.55)); border-top:1px solid rgba(156,198,226,.08); border-bottom:1px solid rgba(156,198,226,.08); }
-    .update-card { display:grid; grid-template-columns: 1.2fr .8fr; gap:38px; align-items:center; padding:42px; border-radius:24px; border:1px solid rgba(123,190,235,.18); background:radial-gradient(circle at 92% 16%,rgba(44,111,184,.21),transparent 39%),linear-gradient(130deg,rgba(22,49,74,.86),rgba(9,27,45,.86)); box-shadow:0 24px 85px rgba(0,0,0,.12); }
-    .status-tag { display:inline-flex; align-items:center; gap:8px; border-radius:30px; padding:7px 12px; color:#d4eaff; background:rgba(105,159,222,.13); border:1px solid rgba(123,190,247,.2); font-size:11px; font-weight:800; }
-    .status-tag i { width:6px;height:6px;border-radius:100%;background:var(--mint);box-shadow:0 0 0 4px rgba(136,240,208,.11); }
-    .release-version { display:block; margin:0 0 11px; color:var(--cyan); letter-spacing:.12em; text-transform:uppercase; font-weight:850; font-size:10px; }
-    .release-version.secondary { margin-top:22px; color:#a6bcd0; }
-    .release-more { color:#9fc7d5; font-size:12px; margin:16px 0 0; line-height:1.7; }
-    .release-action { margin-top:20px; }
-    .update-card h2 { margin:17px 0 16px; font-size:clamp(32px,4vw,48px); }
-    .update-card p { max-width:525px; color:var(--muted); font-size:14px; line-height:1.85; }
-    .release-list { margin:0; padding:0; list-style:none; display:grid; gap:13px; }
-    .release-list li { display:flex; align-items:flex-start; gap:13px; border:1px solid rgba(148,204,241,.13); border-radius:14px; background:rgba(8,24,41,.38); padding:15px; color:#d8e9f5; font-size:13px; }
-    .release-list .tick { display:flex; align-items:center; justify-content:center; flex:none; width:22px; height:22px; border-radius:100%; background:rgba(54,185,211,.14); color:#88ebff; font-size:13px; font-weight:900; }
-    .availability { margin-top:20px; padding:15px 18px; display:flex; gap:12px; align-items:flex-start; border:1px solid rgba(149,193,225,.16); border-radius:14px; background:rgba(12,33,52,.45); }
-    .availability strong { display:block; font-size:13px; }
-    .availability p { color:var(--muted); font-size:12px; margin:3px 0 0; line-height:1.6; }
-    .faq-section { padding-bottom:100px; }
-    .faqs { max-width:800px; margin-inline:auto; display:grid; gap:10px; }
-    .faqs details { border:1px solid var(--line); border-radius:15px; background:rgba(17,39,58,.68); padding:18px 21px; }
-    .faqs summary { font-size:14px; font-weight:750; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:20px; }
-    .faqs summary::-webkit-details-marker { display:none; }
-    .faqs summary::after { content:"+"; color:var(--cyan); font-size:22px; font-weight:400; line-height:1; }
-    .faqs details[open] summary::after { content:"−"; }
-    .faqs p { color:var(--muted); font-size:13px; line-height:1.9; margin:12px 0 3px; }
-    .site-footer { border-top:1px solid var(--line); padding:30px 0 34px; color:var(--muted); font-size:12px; }
-    .footer-inner { display:flex; align-items:center; gap:24px; justify-content:space-between; flex-wrap:wrap; }
-    .footer-links { display:flex; gap:22px; flex-wrap:wrap; }
-    .footer-links a { color:#accde2; text-decoration:none; }
-    .footer-links a:hover { color:#fff; }
-    .store-link { display:none; }
-    .store-link.is-ready { display:inline-flex; }
-    .store-note { display:inline-flex; align-items:center; color:#a9c9de; font-size:12px; font-weight:650; }
-    .store-note.is-hidden { display:none; }
-    @media (max-width: 930px) { .hero { grid-template-columns:1fr; padding:70px 0 70px; gap:34px; } .hero h1 { max-width:690px; } .hero-art { max-width:550px; width:100%; margin-inline:auto; } .features-grid { grid-template-columns:repeat(2,1fr); } .update-card { grid-template-columns:1fr; padding:34px; } .nav { gap:16px; } .header-inner { flex-wrap:wrap; padding:14px 0; } .site-header { height:auto; min-height:84px; } }
-    @media (max-width: 620px) { .container { width:calc(100% - 34px); } .site-header { position:relative; } .brand { font-size:21px; } .nav { gap:12px 17px; } .nav a { font-size:12px; } .nav .nav-pill { padding:7px 11px; } .language-switcher { padding:3px; } .language-option { padding:5px 7px; } .hero { padding:51px 0 55px; } .hero h1 { font-size:clamp(43px,11vw,61px); } .lead { font-size:15px; } .hero-art { padding:8px 0; } .player-panel { padding:19px; transform:none; } .eq-visual { padding:16px 12px 12px; } .eq-graph { gap:5px; } .eq-graph .bar { width:4px; } .panel-metrics { gap:8px; } .metric { padding:12px 9px; } .metric-value { font-size:18px; } .section { padding:65px 0; } .section-head { display:block; } .section-intro { margin-top:17px; } .features-grid { grid-template-columns:1fr; } .feature { min-height:0; } .update-card { padding:25px 20px; } .faq-section { padding-bottom:70px; } }
-    @media (max-width: 380px) { .brand-logo { width:38px; height:38px; border-radius:10px; } .release-title-row { gap:11px; } .release-logo { width:52px; height:52px; border-radius:13px; } .release-title-row h2 { font-size:clamp(27px,9vw,38px); } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; animation:none !important; } }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"></div>
   <header class="site-header">
-     <div class="container header-inner">
+    <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="BassForge, ir al inicio" data-i18n-attr="aria-label:brand_aria"><img class="brand-logo" src="logo.jpeg" alt="" width="44" height="44" decoding="async"><span>Bass<span>Forge</span></span></a>
-      <nav class="nav" aria-label="Navegación principal" data-i18n-attr="aria-label:nav_aria">
-        <a href="#funciones" data-i18n="nav_functions">Funciones</a>
-        <a href="#novedades" data-i18n="nav_news">Novedades</a>
-        <a href="#actualizaciones" data-i18n="nav_updates">Actualizaciones</a>
-        <a href="#preguntas" data-i18n="nav_faq">Preguntas</a>
-        <a class="nav-pill store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#" data-i18n="play_link">Google Play ↗</a>
+      <div class="header-tools">
+        <nav id="primary-navigation" class="nav" aria-label="Navegación principal" data-i18n-attr="aria-label:nav_aria">
+          <a href="#inicio" data-nav-link data-i18n="nav_home" aria-current="page">Inicio</a>
+          <a href="#funciones" data-nav-link data-i18n="nav_functions">Funciones</a>
+          <a href="#audio-lab" data-nav-link data-i18n="nav_audio_lab">Audio Lab</a>
+          <a href="#personalizacion" data-nav-link data-i18n="nav_personalization">Personalización</a>
+          <a href="#galeria" data-nav-link data-i18n="nav_gallery">Galería</a>
+          <a href="#novedades" data-nav-link data-i18n="nav_news">Novedades</a>
+          <a href="#actualizaciones" data-nav-link data-i18n="nav_updates">Actualizaciones</a>
+          <a href="#preguntas" data-nav-link data-i18n="nav_faq">Preguntas</a>
+          <a class="nav-pill store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#" data-i18n="play_link">Google Play ↗</a>
+        </nav>
         <div class="language-switcher" role="group" aria-label="Idioma" data-i18n-attr="aria-label:language_selector">
           <span class="language-globe" aria-hidden="true">◎</span>
           <button type="button" class="language-option" data-language="es" aria-pressed="true" aria-label="Cambiar idioma a español" data-i18n-attr="aria-label:language_es">ES</button>
           <button type="button" class="language-option" data-language="en" aria-pressed="false" aria-label="Cambiar idioma a inglés" data-i18n-attr="aria-label:language_en">EN</button>
         </div>
-      </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir menú" data-menu-open-label="Abrir menú" data-menu-close-label="Cerrar menú" data-i18n-attr="aria-label:menu_open,data-menu-open-label:menu_open,data-menu-close-label:menu_close">
+          <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="menu-toggle-text" data-i18n="menu_label">Menú</span>
+        </button>
+      </div>
     </div>
   </header>
   <main id="inicio">
     <section class="container hero" aria-labelledby="hero-title">
-      <div>
+      <div class="hero-copy">
+        <div class="hero-version-badge"><i aria-hidden="true"></i><span>BassForge <strong>1.1.4</strong></span></div>
         <span class="eyebrow" data-i18n="hero_eyebrow">Reproductor local · Android · Audio Lab</span>
         <h1 id="hero-title"><span data-i18n="hero_line_1">Tu música.</span><br><span data-i18n="hero_line_2">Tu sonido.</span><br><span class="shine" data-i18n="hero_line_3">A tu manera.</span></h1>
-        <p class="lead" data-i18n="hero_lead">Escucha tu biblioteca local y personaliza tu experiencia con herramientas de audio, controles de graves y ambientes de sonido en una sola aplicación.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#funciones"><span data-i18n="hero_explore">Explorar BassForge</span> <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#novedades"><span data-i18n="hero_version">Conocer la versión 1.1.4</span> <span aria-hidden="true">→</span></a></div>
+        <p class="lead" data-i18n="hero_lead">Un reproductor musical con procesamiento digital de audio, diseñado para quienes buscan mayor control sobre su experiencia musical.</p>
+        <div class="hero-actions"><a class="btn btn-primary store-link hero-play-button" data-store-link target="_blank" rel="noopener noreferrer" href="#"><span data-i18n="hero_play">Disponible en Google Play</span> <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#funciones"><span data-i18n="hero_explore">Explorar funciones</span> <span aria-hidden="true">→</span></a></div>
+        <a class="hero-release-link" href="#novedades"><span data-i18n="hero_version">Conocer la versión 1.1.4</span> <span aria-hidden="true">↓</span></a>
+        <ul class="hero-trust" aria-label="Características verificadas" data-i18n-attr="aria-label:hero_trust_label">
+          <li><i aria-hidden="true">✓</i><span data-i18n="hero_trust_local">Biblioteca local</span></li>
+          <li><i aria-hidden="true">✓</i><span data-i18n="hero_trust_audio_lab">Audio Lab</span></li>
+          <li><i aria-hidden="true">✓</i><span data-i18n="hero_trust_profiles">Perfiles DSP</span></li>
+        </ul>
         <p class="small-note" data-i18n="hero_note">Distribución mediante Google Play · Este sitio es informativo</p>
       </div>
-      <div class="hero-art">
-        <div class="player-panel" aria-label="Ilustración conceptual de Audio Lab y sus controles de sonido" data-i18n-attr="aria-label:hero_art_aria" role="img">
-          <div class="panel-top"><span data-i18n="panel_title">AUDIO LAB / BASSFORGE</span><span class="panel-chip">DSP</span></div>
-          <div class="eq-visual"><div class="eq-labels"><span data-i18n="equalizer_label">ECUALIZACIÓN</span><span data-i18n="equalizer_customize">PERSONALIZA TU SONIDO</span></div>
-            <div class="eq-graph" aria-hidden="true">
-              <span class="bar" style="--h:24px;--opacity:.6"></span><span class="bar" style="--h:42px"></span><span class="bar" style="--h:66px"></span><span class="bar" style="--h:88px"></span><span class="bar" style="--h:111px"></span><span class="bar" style="--h:82px"></span><span class="bar" style="--h:58px"></span><span class="bar" style="--h:41px"></span><span class="bar" style="--h:69px"></span><span class="bar" style="--h:93px"></span><span class="bar" style="--h:74px"></span><span class="bar" style="--h:48px"></span><span class="bar" style="--h:29px;--opacity:.65"></span><span class="bar" style="--h:54px"></span><span class="bar" style="--h:86px"></span><span class="bar" style="--h:103px"></span><span class="bar" style="--h:78px"></span><span class="bar" style="--h:47px"></span><span class="bar" style="--h:29px;--opacity:.65"></span>
-            </div><div class="eq-labels"><span data-i18n="equalizer_bass">BAJOS</span><span data-i18n="equalizer_mids">MEDIOS</span><span data-i18n="equalizer_treble">AGUDOS</span></div>
-          </div>
-          <div class="panel-metrics"><div class="metric"><span class="metric-label" data-i18n="metric_slowed">SLOWED</span><span class="metric-value">0.85<span>×</span></span></div><div class="metric"><span class="metric-label" data-i18n="metric_subsonic">SUBSÓNICO</span><span class="metric-value">35<span> Hz</span></span></div><div class="metric"><span class="metric-label" data-i18n="metric_ambience">AMBIENTE</span><span class="metric-value" data-i18n="metric_hall" style="font-size:15px;margin-top:8px">Hall</span></div></div>
-          <div class="sub-line"><span data-i18n="custom_profiles">Perfiles personalizados</span><b data-i18n="profile_detail">Audio · DSP · Ambiente</b></div>
-        </div><span class="hero-caption" data-i18n="hero_caption">Representación conceptual · No es una captura de la aplicación</span>
+      <div class="hero-art" aria-label="Capturas reales de BassForge: reproductor y Audio Lab" data-i18n-attr="aria-label:hero_art_aria" role="group">
+        <div class="hero-screenshot-stage">
+          <figure class="hero-screenshot hero-screenshot--player">
+            <img src="assets/screenshots/player.jpeg" width="770" height="1600" fetchpriority="high" decoding="async" alt="Pantalla del reproductor de BassForge" data-i18n-attr="alt:hero_player_alt">
+            <figcaption data-i18n="gallery_player_title">Reproductor</figcaption>
+          </figure>
+          <figure class="hero-screenshot hero-screenshot--audio">
+            <img src="assets/screenshots/audio-lab.jpeg" width="770" height="1600" fetchpriority="high" decoding="async" alt="Pantalla de Audio Lab de BassForge" data-i18n-attr="alt:hero_audio_lab_alt">
+            <figcaption data-i18n="gallery_audio_lab_title">Audio Lab</figcaption>
+          </figure>
+        </div>
+        <span class="hero-caption" data-i18n="hero_caption">Capturas reales de BassForge 1.1.4</span>
       </div>
     </section>
     <section id="funciones" class="section">
       <div class="container"><div class="section-head"><div><span class="eyebrow" data-i18n="features_eyebrow">Funciones</span><h2 data-i18n="features_title">Más control sobre tu audio</h2></div><p class="section-intro" data-i18n="features_intro">Una biblioteca local con herramientas para adaptar el sonido a tus preferencias.</p></div>
-        <div class="features-grid">
-          <article class="feature"><div class="feature-ico" aria-hidden="true">EQ</div><h3 data-i18n="feature_equalizer_title">Ecualizador</h3><p data-i18n="feature_equalizer_description">Ajusta las bandas de frecuencia y adapta el carácter de tu música desde Audio Lab.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">SUB</div><h3 data-i18n="feature_sub_title">Control Sub</h3><p data-i18n="feature_sub_description">Gestiona los graves y el filtro subsónico con opciones de 25, 30 y 35 Hz.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">CH</div><h3 data-i18n="feature_concert_title">Concert Hall</h3><p data-i18n="feature_concert_description">Agrega una sensación de ambiente y reverberación a tu reproducción.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">0.85</div><h3 data-i18n="feature_slowed_title">Slowed</h3><p data-i18n="feature_slowed_description">Escucha a una velocidad y un tono más bajos con tres intensidades seleccionables.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">♪</div><h3 data-i18n="feature_library_title">Biblioteca local</h3><p data-i18n="feature_library_description">Organiza y reproduce la música almacenada en tu dispositivo Android.</p></article>
-          <article class="feature"><div class="feature-ico" aria-hidden="true">AUX</div><h3 data-i18n="feature_bluetooth_title">Bluetooth y AUX</h3><p data-i18n="feature_bluetooth_description">Personaliza el sonido por Bluetooth o mediante auriculares y dispositivos AUX de 3.5 mm, con perfiles independientes para salida auxiliar.</p></article>
+        <div class="feature-bento">
+          <article class="feature feature--primary">
+            <div class="feature-copy"><span class="feature-kicker" data-i18n="feature_audio_kicker">Procesamiento de audio</span><h3 data-i18n="feature_audio_title">Audio Lab</h3><p data-i18n="feature_audio_description">Explora controles para adaptar el sonido de tu biblioteca local, con perfiles DSP personalizados.</p><a class="feature-link" href="#audio-lab"><span data-i18n="feature_audio_link">Explorar Audio Lab</span> <span aria-hidden="true">↗</span></a></div>
+            <div class="feature-visual feature-visual--audio" aria-hidden="true"><svg viewBox="0 0 320 170" role="presentation"><path class="visual-grid-line" d="M20 138H300M20 96H300M20 54H300"/><path class="visual-wave visual-wave--soft" d="M20 104C45 104 48 76 73 76s28 48 53 48 28-72 53-72 28 58 53 58 30-30 48-30"/><path class="visual-wave" d="M20 112C44 112 50 94 73 94s28 28 53 28 29-52 53-52 30 43 53 43 31-22 48-22"/><circle class="visual-node" cx="232" cy="113" r="5"/><circle class="visual-node" cx="232" cy="113" r="11"/></svg><span class="visual-caption" data-i18n="feature_audio_visual_note">Controles visuales, no mediciones DSP</span></div>
+          </article>
+          <article class="feature feature--library"><div class="feature-heading"><div class="feature-ico" aria-hidden="true">♪</div><span class="feature-index">02</span></div><h3 data-i18n="feature_library_title">Biblioteca local</h3><p data-i18n="feature_library_description">Organiza y reproduce la música almacenada en tu dispositivo Android.</p><div class="feature-visual feature-visual--library" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article>
+          <article class="feature feature--personalization"><div class="feature-heading"><div class="feature-ico" aria-hidden="true">✦</div><span class="feature-index">03</span></div><h3 data-i18n="feature_personalization_title">Personalización visual</h3><p data-i18n="feature_personalization_description">Adapta la identidad de BassForge con temas y acentos visuales.</p><div class="feature-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div><a class="feature-link" href="#personalizacion"><span data-i18n="feature_personalization_link">Explorar personalización</span> <span aria-hidden="true">↗</span></a></article>
+          <article class="feature feature--connectivity"><div class="feature-heading"><div class="feature-ico" aria-hidden="true">AUX</div><span class="feature-index">04</span></div><h3 data-i18n="feature_bluetooth_title">Bluetooth y AUX</h3><p data-i18n="feature_bluetooth_description">Personaliza el sonido por Bluetooth o mediante auriculares y dispositivos AUX de 3.5 mm, con perfiles independientes para salida auxiliar.</p></article>
+          <article class="feature feature--playback"><div class="feature-heading"><div class="feature-ico" aria-hidden="true">▶</div><span class="feature-index">05</span></div><h3 data-i18n="feature_playback_title">Reproducción local</h3><p data-i18n="feature_playback_description">Disfruta tu música, cola y controles de reproducción desde una experiencia local.</p><div class="feature-progress" aria-hidden="true"><i></i></div></article>
+          <article class="feature feature--profiles"><div class="feature-heading"><div class="feature-ico" aria-hidden="true">DSP</div><span class="feature-index">06</span></div><h3 data-i18n="feature_profiles_title">Perfiles DSP</h3><p data-i18n="feature_profiles_description">Guarda configuraciones de sonido reconocibles para recuperar tu experiencia.</p><div class="feature-profile-pills" aria-hidden="true"><i>01</i><i>02</i><i>03</i></div></article>
         </div>
       </div>
     </section>
-    <section id="novedades" class="section update-section">
+    <section id="audio-lab" class="section audio-lab-section" aria-labelledby="audio-lab-title">
       <div class="container">
-        <div class="update-card">
-          <div>
+        <div class="section-head audio-lab-head"><div><span class="eyebrow" data-i18n="audio_lab_eyebrow">Audio Lab</span><h2 id="audio-lab-title" data-i18n="audio_lab_title">El control de tu sonido.</h2></div><p class="section-intro" data-i18n="audio_lab_description">Conoce las herramientas de procesamiento digital de audio que BassForge reúne para personalizar tu reproducción local.</p></div>
+        <div class="audio-lab-shell">
+          <aside class="audio-tool-selector" aria-labelledby="audio-tool-selector-title"><span class="audio-tool-label" id="audio-tool-selector-title" data-i18n="audio_lab_selector_label">Explora una herramienta</span><div class="audio-tool-list">
+            <button class="audio-tool-button is-active" type="button" data-audio-tool="bass" aria-controls="audio-panel-bass" aria-pressed="true"><span class="audio-tool-mark" aria-hidden="true">↘</span><span data-i18n="tool_bass_title">Restaurador de bajos</span></button>
+            <button class="audio-tool-button" type="button" data-audio-tool="eq" aria-controls="audio-panel-eq" aria-pressed="false"><span class="audio-tool-mark" aria-hidden="true">EQ</span><span data-i18n="tool_eq_title">Ecualizador</span></button>
+            <button class="audio-tool-button" type="button" data-audio-tool="hpf" aria-controls="audio-panel-hpf" aria-pressed="false"><span class="audio-tool-mark" aria-hidden="true">⌁</span><span data-i18n="tool_hpf_title">Filtro HPF</span></button>
+            <button class="audio-tool-button" type="button" data-audio-tool="sub" aria-controls="audio-panel-sub" aria-pressed="false"><span class="audio-tool-mark" aria-hidden="true">SUB</span><span data-i18n="tool_sub_title">Control Sub</span></button>
+            <button class="audio-tool-button" type="button" data-audio-tool="wide" aria-controls="audio-panel-wide" aria-pressed="false"><span class="audio-tool-mark" aria-hidden="true">↔</span><span data-i18n="tool_wide_title">Wide</span></button>
+            <button class="audio-tool-button" type="button" data-audio-tool="hall" aria-controls="audio-panel-hall" aria-pressed="false"><span class="audio-tool-mark" aria-hidden="true">◌</span><span data-i18n="tool_hall_title">Concert Hall</span></button>
+            <button class="audio-tool-button" type="button" data-audio-tool="slowed" aria-controls="audio-panel-slowed" aria-pressed="false"><span class="audio-tool-mark" aria-hidden="true">0.85</span><span data-i18n="tool_slowed_title">Slowed</span></button>
+          </div></aside>
+          <div class="audio-lab-stage">
+            <p class="audio-lab-selection-status" aria-live="polite"><span data-i18n="audio_lab_selected">Herramienta seleccionada:</span> <strong data-audio-current-label>Restaurador de bajos</strong></p>
+            <article class="audio-lab-panel is-active" id="audio-panel-bass" data-audio-panel="bass"><div class="audio-panel-copy"><span class="audio-panel-kicker" data-i18n="tool_bass_kicker">Bajas frecuencias</span><h3 data-i18n="tool_bass_title">Restaurador de bajos</h3><p data-i18n="tool_bass_description">Genera componentes de baja frecuencia relacionados con el contenido musical para reforzar la presencia de los graves. Permite ajustar la restauración y su intensidad para conseguir un sonido con mayor cuerpo y profundidad.</p><span class="audio-panel-hint" data-i18n="tool_bass_hint">Representación conceptual de dos ondas</span></div><div class="audio-lab-graphic audio-lab-graphic--waves" aria-hidden="true"><svg viewBox="0 0 460 210" role="presentation"><path class="graphic-axis" d="M24 105H436"/><path class="graphic-wave graphic-wave--before" d="M24 105C55 105 58 84 88 84s32 42 62 42 30-62 60-62 33 46 63 46 32-24 63-24 30 22 99 22"/><path class="graphic-wave graphic-wave--after" d="M24 105C57 105 62 68 91 68s35 73 63 73 33-98 64-98 35 75 67 75 35-45 70-45 35 32 81 32"/></svg></div></article>
+            <article class="audio-lab-panel" id="audio-panel-eq" data-audio-panel="eq"><div class="audio-panel-copy"><span class="audio-panel-kicker" data-i18n="tool_eq_kicker">Cinco bandas</span><h3 data-i18n="tool_eq_title">Ecualizador</h3><p data-i18n="tool_eq_description">Permite aumentar o reducir cinco bandas de frecuencia de forma independiente. Puedes ajustar los graves, medios y agudos para adaptar el sonido a tus preferencias, auriculares o sistema de audio.</p><span class="audio-panel-hint" data-i18n="tool_eq_hint">Rango confirmado: ±6 dB · pasos de 0.5 dB</span></div><div class="audio-lab-graphic audio-lab-graphic--eq" aria-hidden="true"><svg viewBox="0 0 460 210" role="presentation"><path class="graphic-axis" d="M28 105H432"/><path class="graphic-axis graphic-axis--faint" d="M28 47H432M28 163H432"/><rect x="80" y="79" width="28" height="52" rx="9"/><rect x="145" y="57" width="28" height="74" rx="9"/><rect x="210" y="35" width="28" height="96" rx="9"/><rect x="275" y="64" width="28" height="67" rx="9"/><rect x="340" y="84" width="28" height="47" rx="9"/><path class="graphic-curve" d="M70 154C122 143 164 122 220 85s100 18 170 22"/></svg><div class="graphic-labels"><span>−6 dB</span><span>0 dB</span><span>+6 dB</span></div></div></article>
+            <article class="audio-lab-panel" id="audio-panel-hpf" data-audio-panel="hpf"><div class="audio-panel-copy"><span class="audio-panel-kicker" data-i18n="tool_hpf_kicker">Filtro de paso alto</span><h3 data-i18n="tool_hpf_title">Filtro HPF</h3><p data-i18n="tool_hpf_description">Atenúa progresivamente las frecuencias inferiores al punto de corte seleccionado. Ayuda a reducir los graves que llegan a los altavoces destinados a reproducir medios y agudos.</p><span class="audio-panel-hint" data-i18n="tool_hpf_hint">Curva conceptual, sin pendiente ni frecuencia inventadas</span></div><div class="audio-lab-graphic audio-lab-graphic--curve" aria-hidden="true"><svg viewBox="0 0 460 210" role="presentation"><path class="graphic-axis" d="M28 174H432M28 24V174"/><path class="graphic-curve" d="M28 164C86 164 118 163 154 154s35-35 58-63 72-39 115-43 74-1 105-1"/><path class="graphic-marker" d="M218 174V87"/><circle class="graphic-node" cx="218" cy="87" r="7"/></svg></div></article>
+            <article class="audio-lab-panel" id="audio-panel-sub" data-audio-panel="sub"><div class="audio-panel-copy"><span class="audio-panel-kicker" data-i18n="tool_sub_kicker">Graves y subsónico</span><h3 data-i18n="tool_sub_title">Control Sub y filtro subsónico</h3><p data-i18n="tool_sub_description">Controla el contenido de bajas frecuencias mediante un filtro de paso bajo. El filtro subsónico complementa este ajuste al atenuar las frecuencias extremadamente bajas que pueden resultar difíciles de reproducir.</p><span class="audio-panel-hint" data-i18n="tool_sub_hint">Opciones confirmadas: 25 Hz · 30 Hz · 35 Hz</span></div><div class="audio-lab-graphic audio-lab-graphic--sub" aria-hidden="true"><svg viewBox="0 0 460 210" role="presentation"><path class="graphic-axis" d="M28 174H432M28 24V174"/><path class="graphic-wave" d="M28 138C69 138 76 125 112 125s39 42 77 42 40-94 79-94 45 56 78 56 42-17 86-17"/><path class="graphic-curve" d="M28 154C86 154 129 150 170 140s56-20 90-25 101-5 172-5"/></svg><div class="graphic-labels"><span>25 Hz</span><span>30 Hz</span><span>35 Hz</span></div></div></article>
+            <article class="audio-lab-panel" id="audio-panel-wide" data-audio-panel="wide"><div class="audio-panel-copy"><span class="audio-panel-kicker" data-i18n="tool_wide_kicker">Imagen estéreo</span><h3 data-i18n="tool_wide_title">Wide</h3><p data-i18n="tool_wide_description">Modifica la amplitud percibida de la imagen estéreo, aumentando la sensación de separación entre los canales izquierdo y derecho. Su efecto depende de la mezcla original y del dispositivo de reproducción.</p><span class="audio-panel-hint" data-i18n="tool_wide_hint">Visualización orientativa, no una promesa acústica</span></div><div class="audio-lab-graphic audio-lab-graphic--stereo" aria-hidden="true"><svg viewBox="0 0 460 210" role="presentation"><path class="graphic-axis" d="M230 22V188"/><path class="stereo-line stereo-line--left" d="M230 105C183 62 144 55 75 45M230 105C174 91 135 95 65 90M230 105C176 123 137 139 78 167"/><path class="stereo-line stereo-line--right" d="M230 105C277 62 316 55 385 45M230 105C286 91 325 95 395 90M230 105C284 123 323 139 382 167"/><circle class="graphic-node" cx="230" cy="105" r="8"/></svg></div></article>
+            <article class="audio-lab-panel" id="audio-panel-hall" data-audio-panel="hall"><div class="audio-panel-copy"><span class="audio-panel-kicker" data-i18n="tool_hall_kicker">Ambiente</span><h3 data-i18n="tool_hall_title">Concert Hall</h3><p data-i18n="tool_hall_description">Añade reverberación para recrear la sensación de escuchar música en un espacio amplio, como una sala de conciertos. Las reflexiones simuladas aportan profundidad y una mayor sensación de ambiente.</p><span class="audio-panel-hint" data-i18n="tool_hall_hint">Ilustración conceptual del ambiente</span></div><div class="audio-lab-graphic audio-lab-graphic--hall" aria-hidden="true"><svg viewBox="0 0 460 210" role="presentation"><circle class="hall-ring" cx="230" cy="105" r="28"/><circle class="hall-ring" cx="230" cy="105" r="62"/><circle class="hall-ring" cx="230" cy="105" r="98"/><circle class="graphic-node" cx="230" cy="105" r="9"/><path class="graphic-axis graphic-axis--faint" d="M50 105H410M230 24V186"/></svg></div></article>
+            <article class="audio-lab-panel" id="audio-panel-slowed" data-audio-panel="slowed"><div class="audio-panel-copy"><span class="audio-panel-kicker" data-i18n="tool_slowed_kicker">Velocidad y tono</span><h3 data-i18n="tool_slowed_title">Slowed</h3><p data-i18n="tool_slowed_description">Reduce la velocidad de reproducción y proporciona una sensación musical más pausada y profunda. Puedes elegir entre tres intensidades: Ligero (0.95×), Moderado (0.85×) e Intenso (0.75×).</p><span class="audio-panel-hint" data-i18n="tool_slowed_hint">La selección es ilustrativa y no reproduce audio en este sitio</span></div><div class="audio-lab-graphic audio-lab-graphic--slowed" aria-hidden="true"><div class="speed-dial"><span class="speed-dial-value" data-slowed-value>0.85×</span><i></i></div><div class="slowed-levels" role="group" aria-label="Niveles de Slowed" data-i18n-attr="aria-label:slowed_levels_label"><button type="button" data-slowed-level="0.95" aria-pressed="false"><strong>0.95×</strong><span data-i18n="slowed_light">Ligero</span></button><button type="button" data-slowed-level="0.85" aria-pressed="true"><strong>0.85×</strong><span data-i18n="slowed_moderate">Moderado</span></button><button type="button" data-slowed-level="0.75" aria-pressed="false"><strong>0.75×</strong><span data-i18n="slowed_intense">Intenso</span></button></div></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="audio-effects-summary section" aria-labelledby="audio-effects-title">
+      <div class="container">
+        <div class="audio-effects-heading">
+          <span class="eyebrow" data-i18n="audio_effects_label">Efecto percibido</span>
+          <h2 id="audio-effects-title" data-i18n="audio_effects_title">¿Qué puedes percibir?</h2>
+          <p data-i18n="audio_effects_description">El resultado depende de tu música, configuración y sistema de reproducción.</p>
+        </div>
+        <div class="audio-effects-grid">
+          <article class="audio-effect-card"><h3 data-i18n="tool_bass_title">Restaurador de bajos</h3><p data-i18n="tool_bass_effect">Graves con mayor presencia y profundidad.</p></article>
+          <article class="audio-effect-card"><h3 data-i18n="tool_eq_title">Ecualizador</h3><p data-i18n="tool_eq_effect">Un balance tonal adaptado a tus gustos.</p></article>
+          <article class="audio-effect-card"><h3 data-i18n="tool_hpf_title">Filtro HPF</h3><p data-i18n="tool_hpf_effect">Menor presencia de graves en las frecuencias filtradas.</p></article>
+          <article class="audio-effect-card"><h3 data-i18n="tool_sub_title">Control Sub y filtro subsónico</h3><p data-i18n="tool_sub_effect">Graves más controlados y ajustados a tu sistema.</p></article>
+          <article class="audio-effect-card"><h3 data-i18n="tool_wide_title">Wide</h3><p data-i18n="tool_wide_effect">Una sensación de sonido más amplio.</p></article>
+          <article class="audio-effect-card"><h3 data-i18n="tool_hall_title">Concert Hall</h3><p data-i18n="tool_hall_effect">Una experiencia sonora más espacial y envolvente.</p></article>
+          <article class="audio-effect-card"><h3 data-i18n="tool_slowed_title">Slowed</h3><p data-i18n="tool_slowed_effect">Una interpretación más lenta de tus canciones.</p></article>
+        </div>
+        <p class="audio-lab-concept-note" data-i18n="audio_lab_concept_note">Las visualizaciones son ilustrativas y no representan mediciones reales del procesamiento de audio.</p>
+      </div>
+    </section>
+    <section id="personalizacion" class="section personalization-section" aria-labelledby="personalization-title">
+      <div class="container">
+        <div class="section-head personalization-head"><div><span class="eyebrow" data-i18n="personalization_eyebrow">Personalización</span><h2 id="personalization-title" data-i18n="personalization_title">Tu música. Tu estilo.</h2></div><p class="section-intro" data-i18n="personalization_description">Personaliza cada detalle de tu experiencia musical con BassForge.</p></div>
+        <div class="customization-grid">
+          <article class="customization-card theme-explorer">
+            <div class="customization-card-head"><div><span class="customization-kicker" data-i18n="theme_explorer_label">Temas</span><h3 data-i18n="theme_explorer_title">Explora la identidad visual</h3></div><span class="customization-card-index">01</span></div>
+            <p class="customization-intro" data-i18n="theme_explorer_description">Conoce cómo pueden organizarse las variantes de apariencia dentro de BassForge.</p>
+            <div class="theme-category-switch" role="group" aria-label="Categorías de temas" data-i18n-attr="aria-label:theme_category_label"><button type="button" class="theme-category-button is-active" data-theme-category="GENERAL" aria-pressed="true" data-i18n="theme_category_general">Generales</button><button type="button" class="theme-category-button" data-theme-category="AMOLED" aria-pressed="false" data-i18n="theme_category_amoled">AMOLED</button></div>
+            <div class="theme-option-list" data-theme-options role="group" aria-label="Opciones de tema" data-i18n-attr="aria-label:theme_options_label"></div>
+            <div class="theme-preview" data-theme-preview data-theme-category="general">
+              <div class="theme-preview-device" aria-hidden="true"><div class="theme-preview-top"><i></i><i></i><i></i></div><div class="theme-preview-art"></div><div class="theme-preview-lines"><i></i><i></i><i></i></div><div class="theme-preview-controls"><b></b><b></b><b></b></div></div>
+              <div class="theme-preview-copy"><span class="theme-preview-status" data-i18n="theme_preview_status">Muestra conceptual</span><h4 data-theme-preview-name>BassForge</h4><p class="theme-preview-description" data-theme-preview-description>Paleta original azul y gris profundo.</p><div class="theme-preview-meta"><span data-theme-preview-category>GENERAL</span><span data-theme-preview-id>BASSFORGE</span></div><div class="theme-preview-swatches" data-theme-preview-swatches aria-hidden="true"></div><p class="theme-preview-dynamic-note" data-theme-preview-dynamic-note></p></div>
+            </div>
+            <noscript><p class="customization-concept-note">Catálogo auditado: seis temas generales — BassForge, Colores del sistema, Morado neón, Esmeralda, Ámbar y Rojo rubí— y cinco temas AMOLED — Negro AMOLED, AMOLED rubí, AMOLED ámbar, AMOLED esmeralda y AMOLED morado neón.</p></noscript>
+            <p class="customization-concept-note" data-i18n="theme_catalog_provenance">Vista ilustrativa basada en el catálogo auditado de BassForge 1.1.4. La equivalencia independiente con el APK publicado permanece pendiente.</p>
+          </article>
+          <article class="customization-card analyzer-explorer">
+            <div class="customization-card-head"><div><span class="customization-kicker" data-i18n="analyzer_explorer_label">Analizador</span><h3 data-i18n="analyzer_explorer_title">Cuatro formas de ver tu sonido</h3></div><span class="customization-card-index">02</span></div>
+            <p class="customization-intro" data-i18n="analyzer_explorer_description">Explora estilos visuales conceptuales sin alterar el procesamiento del audio.</p>
+            <div class="analyzer-layout"><div class="analyzer-style-list" role="group" aria-label="Estilos del analizador" data-i18n-attr="aria-label:analyzer_style_label"><button type="button" class="analyzer-style-button is-active" data-analyzer-style="CLASSIC" aria-pressed="true" data-i18n="analyzer_classic">Clásico</button><button type="button" class="analyzer-style-button" data-analyzer-style="NEON" aria-pressed="false" data-i18n="analyzer_neon">Neón</button><button type="button" class="analyzer-style-button" data-analyzer-style="BARS" aria-pressed="false" data-i18n="analyzer_filled">Relleno</button><button type="button" class="analyzer-style-button" data-analyzer-style="SEGMENTED_BARS" aria-pressed="false" data-i18n="analyzer_bars">Barras</button></div><div class="analyzer-preview"><div class="analyzer-screen" data-analyzer-preview data-analyzer-style="CLASSIC" aria-hidden="true"><div class="analyzer-screen-grid"></div><div class="analyzer-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="analyzer-copy"><div class="analyzer-style-copy is-active" data-analyzer-copy="CLASSIC"><h4 data-i18n="analyzer_classic">Clásico</h4><p data-i18n="analyzer_classic_note">Curvas técnicas claras y equilibradas.</p></div><div class="analyzer-style-copy" data-analyzer-copy="NEON"><h4 data-i18n="analyzer_neon">Neón</h4><p data-i18n="analyzer_neon_note">Trazos luminosos con mayor profundidad visual.</p></div><div class="analyzer-style-copy" data-analyzer-copy="BARS"><h4 data-i18n="analyzer_filled">Relleno</h4><p data-i18n="analyzer_filled_note">Relleno continuo de la señal restaurada con la original superpuesta.</p></div><div class="analyzer-style-copy" data-analyzer-copy="SEGMENTED_BARS"><h4 data-i18n="analyzer_bars">Barras</h4><p data-i18n="analyzer_bars_note">Columnas segmentadas que responden a la energía de cada banda.</p></div></div></div></div>
+            <p class="customization-concept-note" data-i18n="analyzer_concept_note">Los estilos son ilustrativos y no representan el renderizado ni los cálculos reales del analizador.</p>
+          </article>
+           <article class="customization-card comparison-card controls-comparison"><div class="customization-card-head"><div><span class="customization-kicker" data-i18n="controls_explorer_label">Audio Lab</span><h3 data-i18n="controls_explorer_title">Estilos de controles</h3></div><span class="customization-card-index">03</span></div><p class="customization-intro" data-i18n="controls_explorer_description">Tres alternativas visuales para organizar los controles de Audio Lab.</p><div class="comparison-options"><div class="comparison-option" data-control-style="DEFAULT"><div class="control-style-visual control-style-visual--default" aria-hidden="true"><i></i><i></i><i></i></div><h4 data-i18n="control_default_name">Default</h4><p data-i18n="control_default_note">Conserva los controles originales de BassForge.</p><span class="comparison-meta" data-i18n="control_components">Sweep · Wide · Gain</span></div><div class="comparison-option" data-control-style="TOUCH_ARCS"><div class="control-style-visual control-style-visual--arcs" aria-hidden="true"><i></i><i></i><i></i></div><h4 data-i18n="control_arcs_name">Arcos táctiles</h4><p data-i18n="control_arcs_note">Arcos semicirculares con lectura central del valor.</p><span class="comparison-meta" data-i18n="control_components">Sweep · Wide · Gain</span></div><div class="comparison-option" data-control-style="HYBRID_CARDS"><div class="control-style-visual control-style-visual--hybrid" aria-hidden="true"><i></i><i></i><i></i></div><h4 data-i18n="control_hybrid_name">Tarjetas híbridas</h4><p data-i18n="control_hybrid_note">Tarjetas individuales con valor y ajuste deslizante.</p><span class="comparison-meta" data-i18n="control_components">Sweep · Wide · Gain</span></div></div></article>
+           <article class="customization-card comparison-card eq-comparison"><div class="customization-card-head"><div><span class="customization-kicker" data-i18n="eq_explorer_label">Ecualizador</span><h3 data-i18n="eq_explorer_title">Dos diseños para ajustar</h3></div><span class="customization-card-index">04</span></div><p class="customization-intro" data-i18n="eq_explorer_description">Representaciones conceptuales de las opciones de diseño existentes.</p><div class="comparison-options eq-options"><div class="comparison-option"><div class="eq-style-visual eq-style-visual--classic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h4 data-i18n="eq_classic_name">Clásico</h4><p data-i18n="eq_classic_note">Muestra las cinco bandas: 64 Hz, 250 Hz, 1 kHz, 4 kHz y 16 kHz.</p></div><div class="comparison-option"><div class="eq-style-visual eq-style-visual--selector" aria-hidden="true"><i></i><i></i><i></i><b></b></div><h4 data-i18n="eq_selector_name">Selector de banda</h4><p data-i18n="eq_selector_note">Selecciona una banda y ajusta su nivel entre −6 dB y +6 dB.</p></div></div></article>
+        </div>
+        <p class="personalization-concept-note" data-i18n="personalization_concept_note">Las vistas son ilustrativas. No representan capturas oficiales ni activan preferencias en la aplicación.</p>
+      </div>
+    </section>
+
+    <section id="galeria" class="section gallery-section" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head gallery-head">
+          <div><span class="eyebrow" data-i18n="gallery_eyebrow">Galería</span><h2 id="gallery-title" data-i18n="gallery_title">BassForge en imágenes</h2></div>
+          <p class="section-intro" data-i18n="gallery_description">Explora capturas reales de las pantallas principales y de Audio Lab.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <button class="gallery-trigger" type="button" data-gallery-open="player" aria-haspopup="dialog" aria-controls="gallery-dialog" aria-label="Ampliar captura del reproductor" data-i18n-attr="aria-label:gallery_player_open">
+              <span class="gallery-media"><img src="assets/screenshots/player.jpeg" width="770" height="1600" loading="lazy" decoding="async" alt="Captura real del reproductor de BassForge" data-i18n-attr="alt:gallery_player_alt"></span>
+              <span class="gallery-card-copy"><strong data-gallery-title data-i18n="gallery_player_title">Reproductor</strong><span data-gallery-description data-i18n="gallery_player_description">Pantalla principal de reproducción local con controles, perfil DSP y salida activa.</span></span>
+            </button>
+          </article>
+          <article class="gallery-card">
+            <button class="gallery-trigger" type="button" data-gallery-open="audio-lab" aria-haspopup="dialog" aria-controls="gallery-dialog" aria-label="Ampliar captura de Audio Lab" data-i18n-attr="aria-label:gallery_audio_lab_open">
+              <span class="gallery-media"><img src="assets/screenshots/audio-lab.jpeg" width="770" height="1600" loading="lazy" decoding="async" alt="Captura real de Audio Lab de BassForge" data-i18n-attr="alt:gallery_audio_lab_alt"></span>
+              <span class="gallery-card-copy"><strong data-gallery-title data-i18n="gallery_audio_lab_title">Audio Lab</strong><span data-gallery-description data-i18n="gallery_audio_lab_description">Herramientas de procesamiento, perfiles DSP, ecualizador y analizador.</span></span>
+            </button>
+          </article>
+          <article class="gallery-card">
+            <button class="gallery-trigger" type="button" data-gallery-open="library" aria-haspopup="dialog" aria-controls="gallery-dialog" aria-label="Ampliar captura de la biblioteca" data-i18n-attr="aria-label:gallery_library_open">
+              <span class="gallery-media"><img src="assets/screenshots/library.jpeg" width="770" height="1600" loading="lazy" decoding="async" alt="Captura real de la biblioteca musical de BassForge" data-i18n-attr="alt:gallery_library_alt"></span>
+              <span class="gallery-card-copy"><strong data-gallery-title data-i18n="gallery_library_title">Biblioteca</strong><span data-gallery-description data-i18n="gallery_library_description">Organización de la música local desde la biblioteca de BassForge.</span></span>
+            </button>
+          </article>
+          <article class="gallery-card">
+            <button class="gallery-trigger" type="button" data-gallery-open="bass-restoration" aria-haspopup="dialog" aria-controls="gallery-dialog" aria-label="Ampliar captura del Restaurador de bajos" data-i18n-attr="aria-label:gallery_bass_open">
+              <span class="gallery-media"><img src="assets/screenshots/bass-restoration.jpeg" width="770" height="1600" loading="lazy" decoding="async" alt="Captura real del Restaurador de bajos de BassForge" data-i18n-attr="alt:gallery_bass_alt"></span>
+              <span class="gallery-card-copy"><strong data-gallery-title data-i18n="gallery_bass_title">Restaurador de bajos</strong><span data-gallery-description data-i18n="gallery_bass_description">Control dedicado para trabajar la sensación de graves dentro de Audio Lab.</span></span>
+            </button>
+          </article>
+          <article class="gallery-card">
+            <button class="gallery-trigger" type="button" data-gallery-open="equalizer" aria-haspopup="dialog" aria-controls="gallery-dialog" aria-label="Ampliar captura del ecualizador" data-i18n-attr="aria-label:gallery_equalizer_open">
+              <span class="gallery-media"><img src="assets/screenshots/equalizer.jpeg" width="770" height="1600" loading="lazy" decoding="async" alt="Captura real del ecualizador de BassForge" data-i18n-attr="alt:gallery_equalizer_alt"></span>
+              <span class="gallery-card-copy"><strong data-gallery-title data-i18n="gallery_equalizer_title">Ecualizador</strong><span data-gallery-description data-i18n="gallery_equalizer_description">Ajuste de bandas y controles de ecualización disponibles en Audio Lab.</span></span>
+            </button>
+          </article>
+          <article class="gallery-card">
+            <button class="gallery-trigger" type="button" data-gallery-open="hpf" aria-haspopup="dialog" aria-controls="gallery-dialog" aria-label="Ampliar captura del filtro HPF" data-i18n-attr="aria-label:gallery_hpf_open">
+              <span class="gallery-media"><img src="assets/screenshots/hpf.jpeg" width="770" height="1600" loading="lazy" decoding="async" alt="Captura real del filtro HPF de BassForge" data-i18n-attr="alt:gallery_hpf_alt"></span>
+              <span class="gallery-card-copy"><strong data-gallery-title data-i18n="gallery_hpf_title">Filtro HPF</strong><span data-gallery-description data-i18n="gallery_hpf_description">Configuración del filtro de paso alto para el procesamiento de audio.</span></span>
+            </button>
+          </article>
+          <article class="gallery-card">
+            <button class="gallery-trigger" type="button" data-gallery-open="sub-control" aria-haspopup="dialog" aria-controls="gallery-dialog" aria-label="Ampliar captura del Control Sub y filtro subsónico" data-i18n-attr="aria-label:gallery_sub_open">
+              <span class="gallery-media"><img src="assets/screenshots/sub-control.jpeg" width="770" height="1600" loading="lazy" decoding="async" alt="Captura real del Control Sub y filtro subsónico de BassForge" data-i18n-attr="alt:gallery_sub_alt"></span>
+              <span class="gallery-card-copy"><strong data-gallery-title data-i18n="gallery_sub_title">Control Sub y subsónico</strong><span data-gallery-description data-i18n="gallery_sub_description">Control Sub y filtro subsónico, representados desde la captura proporcionada como Filtro LPF.</span></span>
+            </button>
+          </article>
+          <article class="gallery-card">
+            <button class="gallery-trigger" type="button" data-gallery-open="concert-hall" aria-haspopup="dialog" aria-controls="gallery-dialog" aria-label="Ampliar captura de Concert Hall" data-i18n-attr="aria-label:gallery_concert_open">
+              <span class="gallery-media"><img src="assets/screenshots/concert-hall.jpeg" width="770" height="1600" loading="lazy" decoding="async" alt="Captura real de Concert Hall de BassForge" data-i18n-attr="alt:gallery_concert_alt"></span>
+              <span class="gallery-card-copy"><strong data-gallery-title data-i18n="gallery_concert_title">Concert Hall</strong><span data-gallery-description data-i18n="gallery_concert_description">Ambiente y reverberación configurables desde Audio Lab.</span></span>
+            </button>
+          </article>
+          <article class="gallery-card">
+            <button class="gallery-trigger" type="button" data-gallery-open="slowed" aria-haspopup="dialog" aria-controls="gallery-dialog" aria-label="Ampliar captura de Slowed" data-i18n-attr="aria-label:gallery_slowed_open">
+              <span class="gallery-media"><img src="assets/screenshots/slowed.jpeg" width="770" height="1600" loading="lazy" decoding="async" alt="Captura real de Slowed de BassForge" data-i18n-attr="alt:gallery_slowed_alt"></span>
+              <span class="gallery-card-copy"><strong data-gallery-title data-i18n="gallery_slowed_title">Slowed</strong><span data-gallery-description data-i18n="gallery_slowed_description">Ajustes de velocidad y tono para la reproducción ralentizada.</span></span>
+            </button>
+          </article>
+        </div>
+        <p class="gallery-pending-note" data-i18n="gallery_pending_note">Las capturas de Personalización y de la pantalla de carga Dark Aurora quedan pendientes para futuras fases.</p>
+      </div>
+      <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-dialog-title">
+        <div class="gallery-dialog-shell">
+          <button class="gallery-dialog-close" type="button" data-gallery-close aria-label="Cerrar vista ampliada" data-i18n-attr="aria-label:gallery_close"><span aria-hidden="true">×</span><span class="sr-only" data-i18n="gallery_close">Cerrar vista ampliada</span></button>
+          <figure class="gallery-dialog-figure">
+            <img class="gallery-dialog-image" data-gallery-dialog-image src="assets/screenshots/player.jpeg" width="770" height="1600" alt="" decoding="async">
+            <figcaption class="gallery-dialog-copy"><h3 id="gallery-dialog-title" data-gallery-dialog-title>Reproductor</h3><p data-gallery-dialog-description></p></figcaption>
+          </figure>
+        </div>
+      </dialog>
+    </section>
+    <section id="novedades" class="section news-section">
+      <div class="container">
+        <div class="section-head news-head"><div><span class="eyebrow" data-i18n="news_eyebrow">Novedades</span><h2 data-i18n="news_title">BassForge sigue evolucionando.</h2></div><p class="section-intro" data-i18n="news_intro">Conoce las novedades de la versión publicada y el historial reciente de BassForge.</p></div>
+        <div class="news-feature-card">
+          <div class="news-current">
             <span class="status-tag"><i aria-hidden="true"></i> <span data-i18n="status_available">DISPONIBLE EN GOOGLE PLAY</span></span>
             <div class="release-title-row"><img class="release-logo" src="logo.jpeg" alt="Logotipo oficial de BassForge" data-i18n-attr="alt:logo_alt" width="68" height="68" loading="lazy" decoding="async"><h2>BassForge <span class="shine">1.1.4</span></h2></div>
             <p data-i18n="release_description">La versión 1.1.4 incorpora nuevos temas de personalización, una nueva pantalla de carga y mejoras en el sistema de notificaciones de actualizaciones.</p>
@@ -204,16 +253,22 @@
               </div>
             </div>
             <a class="btn btn-primary store-link release-action" data-store-link target="_blank" rel="noopener noreferrer" href="#"><span data-i18n="release_play">Ver BassForge en Google Play</span> <span aria-hidden="true">↗</span></a>
-            <p class="release-more" data-i18n="release_more">Disponible ahora: nuevos temas de personalización, nueva pantalla de carga y mejoras en las notificaciones de actualizaciones.</p>
+             <p class="release-more" data-i18n="release_more">Descubre las novedades de esta versión y consulta la información oficial en Google Play.</p>
           </div>
-          <div>
+          <div class="news-history-column">
+             <div class="history-heading"><span class="eyebrow" data-i18n="news_highlights_label">Novedades destacadas</span><h3 data-i18n="news_current_label">Versión publicada</h3></div>
             <span class="release-version" data-i18n="release_news">Novedades de la versión 1.1.4</span>
             <ul class="release-list">
               <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="release_114_title_1">Nuevos temas de personalización</strong><br><span data-i18n="release_114_description_1">Elige entre nuevas variantes visuales para adaptar BassForge a tu estilo.</span></span></li>
               <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="release_114_title_2">Nueva pantalla de carga</strong><br><span data-i18n="release_114_description_2">Una experiencia de inicio renovada con la identidad Dark Aurora.</span></span></li>
               <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="release_114_title_3">Mejoras en las notificaciones</strong><br><span data-i18n="release_114_description_3">Avisos de actualización más claros y controlados desde BassForge.</span></span></li>
             </ul>
-            <span class="release-version secondary" data-i18n="history_113_label">Versión anterior · versión 1.1.3</span>
+           </div>
+         </div>
+         <details class="version-history-disclosure">
+           <summary><span class="history-toggle-closed" data-i18n="history_toggle_closed">Ver historial de cambios</span><span class="history-toggle-open" data-i18n="history_toggle_open">Ocultar historial de cambios</span><span class="version-summary-icon" aria-hidden="true">+</span></summary>
+           <div class="version-history-content">
+             <span class="release-version secondary" data-i18n="history_113_label">Versión anterior · versión 1.1.3</span>
             <ul class="release-list">
               <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="history_113_title_1">DSP también por AUX de 3.5 mm</strong><br><span data-i18n="history_113_description_1">Procesa el audio en auriculares y dispositivos cableados compatibles, además de Bluetooth.</span></span></li>
               <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="history_113_title_2">Perfiles exclusivos para salida auxiliar</strong><br><span data-i18n="history_113_description_2">Crea y administra configuraciones AUX independientes de tus perfiles generales y Bluetooth.</span></span></li>
@@ -223,12 +278,13 @@
             <ul class="release-list">
               <li><span class="tick" aria-hidden="true">✓</span><span><strong data-i18n="history_112_title">Consulta de actualizaciones</strong><br><span data-i18n="history_112_description">Comprobación y avisos desde «Acerca de BassForge», usando la fuente oficial de versiones.</span></span></li>
             </ul>
-          </div>
-        </div>
+           </div>
+         </details>
       </div>
     </section>
-    <section id="actualizaciones" class="section">
+    <section id="actualizaciones" class="section updates-section">
       <div class="container"><div class="section-head"><div><span class="eyebrow" data-i18n="updates_eyebrow">Actualizaciones oficiales</span><h2 data-i18n="updates_title">Al día, sin complicaciones</h2></div><p class="section-intro" data-i18n="updates_intro">Este sitio ofrece información de versiones. La instalación y actualización de BassForge se realiza mediante Google Play.</p></div>
+        <div class="updates-grid"><article class="info-card"><span class="info-card-icon" aria-hidden="true">↻</span><h3 data-i18n="updates_card_notifications_title">Notificaciones desde BassForge</h3><p data-i18n="updates_card_notifications_description">La aplicación puede consultar la fuente oficial y avisarte cuando exista una versión superior, según tus preferencias y las condiciones del sistema.</p></article><article class="info-card"><span class="info-card-icon" aria-hidden="true">⌁</span><h3 data-i18n="updates_card_website_title">Fuente oficial de información</h3><p data-i18n="updates_card_website_description">Este sitio publica la información de versiones y sus notas. No instala aplicaciones ni distribuye APK directamente.</p></article><article class="info-card"><span class="info-card-icon" aria-hidden="true">↗</span><h3 data-i18n="updates_card_play_title">Distribución mediante Google Play</h3><p data-i18n="updates_card_play_description">La instalación y actualización de BassForge se realiza exclusivamente desde la ficha oficial de Google Play.</p></article></div>
         <div class="availability" style="max-width:790px"><span aria-hidden="true" style="font-size:25px;color:var(--cyan)">↗</span><div><strong data-i18n="updates_play_question">¿Buscas BassForge en Google Play?</strong><p><span data-i18n="updates_available_prefix">BassForge 1.1.4 ya está disponible en Google Play. Comprueba las actualizaciones desde</span> <strong data-i18n="updates_settings_path">Ajustes → Acerca de BassForge → Buscar actualizaciones</strong><span data-i18n="updates_available_suffix">; la instalación se gestiona desde Google Play.</span></p><a class="btn btn-primary store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#" style="margin-top:16px"><span data-i18n="updates_open_play">Abrir Google Play</span> ↗</a><span class="store-note" data-store-note style="margin-top:12px" data-i18n="updates_verified">Ficha oficial verificada en Google Play</span></div></div>
       </div>
     </section>
@@ -237,9 +293,14 @@
         <div class="faqs"><details><summary data-i18n="faq_1_question">¿BassForge reproduce música sin conexión?</summary><p data-i18n="faq_1_answer">BassForge está diseñado para reproducir música almacenada localmente. Las funciones de consulta de actualizaciones utilizan internet, pero no son necesarias para escuchar tu biblioteca local.</p></details><details><summary data-i18n="faq_2_question">¿Dónde se publican las actualizaciones?</summary><p data-i18n="faq_2_answer">Por el momento, la distribución de BassForge se realiza únicamente mediante Google Play. Esta página es informativa y no ofrece descargas directas de APK.</p></details><details><summary data-i18n="faq_3_question">¿Qué es Audio Lab?</summary><p data-i18n="faq_3_answer">Es el apartado de BassForge que reúne herramientas para personalizar el sonido, como ecualización, controles de graves, Concert Hall y Slowed.</p></details><details><summary data-i18n="faq_4_question">¿Cómo compruebo si BassForge está actualizado?</summary><p data-i18n="faq_4_answer">En BassForge, abre Ajustes → Acerca de BassForge → Buscar actualizaciones. La aplicación consulta el manifiesto oficial de versiones. Las nuevas versiones se instalan desde Google Play.</p></details><details><summary data-i18n="faq_5_question">¿La página instala actualizaciones automáticamente?</summary><p data-i18n="faq_5_answer">No. El sitio muestra información pública de versiones. La instalación y las actualizaciones de la aplicación se gestionan desde Google Play.</p></details><details><summary data-i18n="faq_6_question">¿Puedo usar el DSP con auriculares AUX?</summary><p data-i18n="faq_6_answer">Sí. BassForge admite dispositivos de audio compatibles mediante AUX de 3.5 mm. Puedes crear perfiles exclusivos para esta salida y elegir uno como predeterminado. La autorización del procesamiento depende de la salida de audio efectiva.</p></details></div>
       </div>
     </section>
+    <section class="final-cta section" aria-labelledby="final-cta-title">
+      <div class="container final-cta-inner"><div><span class="eyebrow" data-i18n="final_cta_eyebrow">BassForge</span><h2 id="final-cta-title" data-i18n="final_cta_title">Tu Música, Tu Sonido, a tu Manera.</h2><p data-i18n="final_cta_description">Descubre la versión publicada de BassForge y lleva tu experiencia musical a tu manera.</p></div><a class="btn btn-primary store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#"><span data-i18n="final_cta_play">Ver en Google Play</span> <span aria-hidden="true">↗</span></a></div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><span class="footer-brand"><img class="footer-logo" src="logo.jpeg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>© <span id="year">2026</span> <span data-i18n="footer_label">BassForge · Sitio informativo oficial</span></span></span><div class="footer-links"><a href="#inicio" data-i18n="footer_top">Volver arriba ↑</a></div></div></footer>
-  <script src="i18n.js" defer></script>
+  <footer class="site-footer"><div class="container footer-grid"><div class="footer-brand-block"><a class="footer-brand" href="#inicio" aria-label="BassForge, ir al inicio" data-i18n-attr="aria-label:brand_aria"><img class="footer-logo" src="logo.jpeg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Bass<span>Forge</span></span></a><p class="footer-slogan" data-i18n="footer_slogan">Tu Música, Tu Sonido, a tu Manera.</p><span class="footer-copyright">© <span id="year">2026</span> <span data-i18n="footer_label">BassForge · Sitio informativo oficial</span></span></div><nav class="footer-nav" aria-label="Navegación del pie de página" data-i18n-attr="aria-label:footer_nav_label"><div><h3 data-i18n="footer_explore">Explorar</h3><a href="#inicio" data-i18n="footer_home">Inicio</a><a href="#funciones" data-i18n="footer_features">Funciones</a><a href="#audio-lab" data-i18n="footer_audio_lab">Audio Lab</a><a href="#personalizacion" data-i18n="footer_personalization">Personalización</a><a href="#galeria" data-i18n="footer_gallery">Galería</a></div><div><h3 data-i18n="footer_information">Información</h3><a href="#novedades" data-i18n="footer_news">Novedades</a><a href="#actualizaciones" data-i18n="footer_updates">Actualizaciones</a><a href="#preguntas" data-i18n="footer_faq">Preguntas frecuentes</a></div></nav><div class="footer-actions"><a class="btn btn-outline store-link" data-store-link target="_blank" rel="noopener noreferrer" href="#"><span data-i18n="footer_play">Google Play</span> <span aria-hidden="true">↗</span></a><a class="footer-top-link" href="#inicio" data-i18n="footer_top">Volver arriba ↑</a></div></div></footer>
+   <script src="i18n.js" defer></script>
+   <script src="themes.js" defer></script>
+  <script src="site.js" defer></script>
   <script>
     "use strict";
     // Ficha pública oficial verificada de BassForge: DSP Music Player.
