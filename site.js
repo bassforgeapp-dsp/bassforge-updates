@@ -13,17 +13,102 @@
 
   var links = Array.prototype.slice.call(nav.querySelectorAll("[data-nav-link]"));
   var mobileQuery = window.matchMedia("(max-width: 38.75rem)");
-  var compactQuery = window.matchMedia("(max-width: 66rem)");
+  var compactQuery = window.matchMedia("(max-width: 72rem)");
+  var homeLink = links.find(function (link) { return link.getAttribute("href") === "#inicio"; });
+  var sections = links
+    .filter(function (link) { return link.getAttribute("href") !== "#inicio"; })
+    .map(function (link) {
+      return document.querySelector(link.getAttribute("href"));
+    })
+    .filter(Boolean);
+  var currentLink = null;
+  var activeFrame = null;
 
   function setCurrent(link) {
+    if (currentLink === link) return;
+    currentLink = link || null;
     links.forEach(function (item) {
       item.removeAttribute("aria-current");
       item.classList.remove("is-current");
     });
     if (link) {
-      link.setAttribute("aria-current", "page");
+      link.setAttribute("aria-current", "location");
       link.classList.add("is-current");
     }
+  }
+
+  function syncAnchorOffset() {
+    var isSticky = window.getComputedStyle(header).position === "sticky";
+    var offset = isSticky ? Math.ceil(header.getBoundingClientRect().height) : 0;
+    root.style.setProperty("--anchor-offset", offset + "px");
+  }
+
+  function sectionLinkForHash(hash) {
+    if (!hash || hash === "#inicio") return homeLink;
+    return links.find(function (link) { return link.getAttribute("href") === hash; }) || null;
+  }
+
+  function syncHashActive() {
+    var hashLink = sectionLinkForHash(window.location.hash);
+    if (hashLink) setCurrent(hashLink);
+  }
+
+  function syncActiveSection() {
+    if (homeLink && window.scrollY <= 8 && (!window.location.hash || window.location.hash === "#inicio")) {
+      setCurrent(homeLink);
+      return;
+    }
+
+    var isSticky = window.getComputedStyle(header).position === "sticky";
+    var reference = isSticky ? header.getBoundingClientRect().height + 12 : 12;
+    var documentHeight = document.documentElement.scrollHeight;
+    var viewportBottom = window.scrollY + window.innerHeight;
+    var activeSection = null;
+
+    if (viewportBottom >= documentHeight - 2 && sections.length) {
+      activeSection = sections[sections.length - 1];
+    } else {
+      var containing = sections.filter(function (section) {
+        var rect = section.getBoundingClientRect();
+        return rect.top <= reference && rect.bottom > reference;
+      });
+      if (containing.length) {
+        activeSection = containing[containing.length - 1];
+      } else {
+        var upcoming = sections.find(function (section) {
+          return section.getBoundingClientRect().bottom > reference;
+        });
+        activeSection = upcoming || sections[sections.length - 1] || null;
+      }
+    }
+
+    if (activeSection) {
+      var activeLink = links.find(function (link) {
+        return link.getAttribute("href") === "#" + activeSection.id;
+      });
+      if (activeLink) setCurrent(activeLink);
+    }
+  }
+
+  function scheduleActiveSync() {
+    if (activeFrame !== null) return;
+    var run = function () {
+      activeFrame = null;
+      syncActiveSection();
+    };
+    if (typeof window.requestAnimationFrame === "function") {
+      activeFrame = window.requestAnimationFrame(run);
+    } else {
+      activeFrame = window.setTimeout(run, 0);
+    }
+  }
+
+  syncAnchorOffset();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(function () {
+      syncAnchorOffset();
+      scheduleActiveSync();
+    }).observe(header);
   }
 
   function syncLabel(isOpen) {
@@ -56,9 +141,10 @@
     setMenu(toggle.getAttribute("aria-expanded") !== "true", false);
   });
 
-  links.forEach(function (link) {
+  document.querySelectorAll("a[href^=\"#\"]").forEach(function (link) {
     link.addEventListener("click", function () {
-      setCurrent(link);
+      var targetLink = sectionLinkForHash(link.getAttribute("href"));
+      if (targetLink) setCurrent(targetLink);
       if (compactQuery.matches) setMenu(false, false);
     });
   });
@@ -70,6 +156,7 @@
         syncAudioSelectionLabel();
         renderThemeCatalogLanguage();
         renderGalleryLanguage();
+        scheduleActiveSync();
       }, 0);
     });
   });
@@ -108,35 +195,25 @@
     compactQuery.addListener(syncCompactNavigation);
   }
 
-  var homeLink = links.find(function (link) { return link.getAttribute("href") === "#inicio"; });
-  if ("IntersectionObserver" in window) {
-    setCurrent(homeLink);
-    var sections = links
-      .filter(function (link) { return link.getAttribute("href") !== "#inicio"; })
-      .map(function (link) {
-        return document.querySelector(link.getAttribute("href"));
-      })
-      .filter(Boolean);
-
-    var observer = new IntersectionObserver(function (entries) {
-      var visible = entries.filter(function (entry) { return entry.isIntersecting; });
-      visible.sort(function (a, b) {
-        return Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top);
-      });
-      if (visible.length) {
-        var activeLink = links.find(function (link) {
-          return link.getAttribute("href") === "#" + visible[0].target.id;
-        });
-        if (activeLink) setCurrent(activeLink);
-      }
-    }, { rootMargin: "-28% 0px -62% 0px", threshold: 0 });
-
-    sections.forEach(function (section) { observer.observe(section); });
-  }
+  syncHashActive();
+  scheduleActiveSync();
 
   window.addEventListener("scroll", function () {
-    if (homeLink && window.scrollY <= header.offsetHeight + 8) setCurrent(homeLink);
+    scheduleActiveSync();
   }, { passive: true });
+
+  window.addEventListener("resize", function () {
+    syncAnchorOffset();
+    scheduleActiveSync();
+  }, { passive: true });
+  window.addEventListener("hashchange", function () {
+    syncHashActive();
+    scheduleActiveSync();
+  });
+  window.addEventListener("popstate", scheduleActiveSync);
+  document.querySelectorAll("details").forEach(function (details) {
+    details.addEventListener("toggle", scheduleActiveSync);
+  });
 
   var audioButtons = Array.prototype.slice.call(document.querySelectorAll("[data-audio-tool]"));
   var audioPanels = Array.prototype.slice.call(document.querySelectorAll("[data-audio-panel]"));
