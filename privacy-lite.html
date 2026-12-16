@@ -111,12 +111,11 @@
       <span class="eyebrow">BassForge Lite · Privacy</span>
       <h1 data-lang="es">Política de privacidad</h1>
       <h1 data-lang="en" hidden>Privacy policy</h1>
-      <p data-lang="es">BassForge Music Player Lite para Android (<code>com.audiodsp.app.lite</code>).</p>
-      <p data-lang="en" hidden>BassForge Music Player Lite for Android (<code>com.audiodsp.app.lite</code>).</p>
+      <p data-lang="es">BassForge Music Player Lite para Android.</p>
+      <p data-lang="en" hidden>BassForge Music Player Lite for Android.</p>
       <p class="callout" data-lang="es"><strong>Política vigente desde el 16 de diciembre de 2026.</strong></p>
       <p class="callout" data-lang="en" hidden><strong>Policy effective December 16, 2026.</strong></p>
       <div class="meta">
-        <span>Application ID: <code>com.audiodsp.app.lite</code></span>
         <span data-lang="es">Última actualización: 16 de diciembre de 2026</span>
         <span data-lang="en" hidden>Last updated: December 16, 2026</span>
       </div>
@@ -125,10 +124,10 @@
     <nav class="nav" aria-label="Navegación de la política">
       <a href="#identity" data-lang="es">Identidad</a><a href="#identity" data-lang="en" hidden>Identity</a>
       <a href="#data" data-lang="es">Datos</a><a href="#data" data-lang="en" hidden>Data</a>
-      <a href="#local" data-lang="es">Procesamiento local</a><a href="#local" data-lang="en" hidden>Local processing</a>
+      <a href="#communication" data-lang="es">Comunicación</a><a href="#communication" data-lang="en" hidden>Communication</a>
       <a href="#permissions" data-lang="es">Permisos</a><a href="#permissions" data-lang="en" hidden>Permissions</a>
       <a href="#retention" data-lang="es">Conservación</a><a href="#retention" data-lang="en" hidden>Retention</a>
-      <a href="#contact" data-lang="es">Contacto</a><a href="#contact" data-lang="en" hidden>Contact</a>
+      <a href="#contact" data-lang="es">Público y contacto</a><a href="#contact" data-lang="en" hidden>Audience and contact</a>
     </nav>
 
     <article class="panel" data-language-panel="es">
@@ -136,54 +135,34 @@
         <h2>1. Identidad y responsable</h2>
         <p><strong>Aplicación:</strong> BassForge Music Player Lite.</p>
         <p><strong>Nombre comercial:</strong> BassForge.</p>
-        <p><strong>Application ID:</strong> <code>com.audiodsp.app.lite</code>.</p>
         <p><strong>Responsable legal:</strong> Leonardo Ortega Martínez.</p>
         <p><strong>Contacto de privacidad:</strong> <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
         <p><strong>Fecha de entrada en vigor:</strong> 16 de diciembre de 2026, fecha efectiva de publicación.</p>
       </section>
       <section class="card" id="data">
         <h2>2. Información a la que accede Lite</h2>
-        <p>Con el permiso correspondiente, Lite accede a archivos de audio y metadatos disponibles en Android MediaStore, como título, artista, álbum, duración, URI o ubicación y carátula cuando existe. También puede leer letras locales en las ubicaciones que el usuario autorice.</p>
-        <p>Para prestar sus funciones, Lite conserva localmente la biblioteca derivada, favoritos, playlists, cola, posición y sesión de reproducción, preferencias de Audio Lab y apariencia, idioma y estadísticas locales de escucha.</p>
+        <p>Con el permiso correspondiente, Lite accede a archivos de audio y sus datos descriptivos, como título, artista, álbum, duración y carátula cuando existe. También puede leer letras locales en las ubicaciones que el usuario autorice.</p>
+        <p>Para prestar sus funciones, Lite conserva localmente la biblioteca, favoritos, playlists, cola, posición y sesión de reproducción, preferencias de sonido y apariencia, idioma y estadísticas locales de escucha.</p>
       </section>
-      <section class="card" id="local">
-        <h2>3. Procesamiento local de audio</h2>
-        <p>La reproducción y las herramientas de Audio Lab se procesan en el dispositivo. El DSP está limitado a salidas que BassForge confirma como compatibles, incluidas salidas Bluetooth o AUX cuando la ruta efectiva está autorizada. Si la ruta no está autorizada, Lite utiliza Bypass como protección.</p>
-        <p>Lite no procesa el audio de otras aplicaciones. La disponibilidad del procesamiento depende de la salida real y de las protecciones del dispositivo.</p>
-      </section>
-      <section class="card">
-        <h2>4. Comunicación externa</h2>
-        <p>BassForge Lite se distribuye gratuitamente y sin anuncios. En el Release auditado no se identificó una función de cuenta, anuncios externos, analítica comercial ni telemetría comercial. Las actualizaciones automáticas están deshabilitadas (<code>UPDATES_ENABLED=false</code>) y la URL de manifiesto está vacía.</p>
-        <p>Lite abre páginas externas únicamente después de una acción explícita del usuario. Esta página es la política independiente publicada para Lite; el Release auditado todavía abre la política de Google Sites del proyecto original y su enlace interno se actualizará en una versión Android posterior. Lite no envía la biblioteca, playlists, preferencias ni estadísticas como parte de esos enlaces.</p>
-        <p class="callout">El navegador, Google Play y el proveedor de alojamiento pueden procesar datos técnicos de sus propias solicitudes conforme a sus políticas. Esta página no añade cookies, analítica, publicidad, formularios ni rastreadores.</p>
+      <section class="card" id="communication">
+        <h2>3. Recopilación, compartición y enlaces</h2>
+        <p>BassForge Lite es gratuita y no contiene anuncios ni seguimiento comercial. La auditoría del producto no identificó una función propia de recopilación o compartición de datos.</p>
+        <p>Los enlaces externos y las comunicaciones por correo solo se inician cuando el usuario los solicita. El navegador, Google Play y el proveedor de correo o alojamiento aplican sus propias políticas.</p>
       </section>
       <section class="card" id="permissions">
-        <h2>5. Permisos de Android</h2>
-        <ul>
-          <li>Audio: <code>READ_MEDIA_AUDIO</code> en versiones compatibles o <code>READ_EXTERNAL_STORAGE</code> hasta Android 12.</li>
-          <li>Notificaciones: <code>POST_NOTIFICATIONS</code>, cuando Android lo requiera.</li>
-          <li>Reproducción en primer plano: <code>FOREGROUND_SERVICE</code> y <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>.</li>
-        </ul>
-        <p>Lite no solicita micrófono, cámara, ubicación ni contactos.</p>
+        <h2>4. Permisos y funcionamiento</h2>
+        <p>Lite solicita permiso para acceder a la música del dispositivo, permiso para mostrar notificaciones cuando corresponde y permisos necesarios para continuar la reproducción en segundo plano.</p>
+        <p>La reproducción y el procesamiento de audio se realizan localmente. Lite no solicita micrófono, cámara, ubicación ni contactos.</p>
       </section>
       <section class="card" id="retention">
-        <h2>6. Conservación y eliminación</h2>
-        <p>Los datos locales se conservan mientras la aplicación y los archivos existan en el dispositivo. El usuario puede administrar su biblioteca y archivos desde Android, utilizar los controles locales disponibles y desinstalar Lite para eliminar los datos privados de la aplicación.</p>
-        <p>Los archivos originales de música y los datos de MediaStore pertenecen al usuario y deben eliminarse por separado si así lo desea. Lite no crea cuentas remotas, por lo que no existe una cuenta remota que eliminar.</p>
-      </section>
-      <section class="card">
-        <h2>7. Seguridad, copias y dependencias</h2>
-        <p>Lite solicita a Android excluir sus datos de copias automáticas y transferencias mediante sus reglas de respaldo. El resultado final puede depender del sistema y del fabricante.</p>
-        <p>La revisión estática de la configuración Release, las dependencias declaradas y el contenido empaquetado no identificó SDKs de anuncios, analítica, telemetría comercial ni informes de fallos. El cliente heredado de actualizaciones está incluido, pero permanece deshabilitado mediante <code>UPDATES_ENABLED=false</code> y una URL de manifiesto vacía. La declaración final de Google Play Data Safety debe corresponder al artefacto publicado y sigue siendo responsabilidad del desarrollador.</p>
-      </section>
-      <section class="card">
-        <h2>8. Privacidad de menores</h2>
-        <p>El público objetivo confirmado es de usuarios de 13 años en adelante. Lite no incluye una función de cuenta ni mecanismos de verificación de edad; esta política no atribuye ese mecanismo a la aplicación ni solicita datos de menores como requisito.</p>
+        <h2>5. Seguridad, conservación y eliminación</h2>
+        <p>La información se guarda en el dispositivo y se protege mediante los mecanismos de Android. Lite solicita excluir sus datos de copias y transferencias automáticas, aunque el resultado final puede depender del sistema y del fabricante.</p>
+        <p>El usuario puede administrar sus archivos y eliminar los datos privados de Lite al desinstalarla. Los archivos originales de música se eliminan por separado desde Android.</p>
       </section>
       <section class="card" id="contact">
-        <h2>9. Cambios y contacto</h2>
-        <p>Esta política se actualizará cuando cambien la aplicación o sus prácticas de datos. La fecha de la última actualización se mostrará al inicio de la página.</p>
-        <p>Para preguntas de privacidad, use <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
+        <h2>6. Público objetivo, cambios y contacto</h2>
+        <p>El público objetivo es de usuarios de 13 años en adelante. Lite no incluye cuentas ni mecanismos de verificación de edad, y no requiere datos de menores.</p>
+        <p>Esta política se actualizará cuando cambien la aplicación o sus prácticas. Para preguntas de privacidad, escriba a <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
         <p>Información relacionada: <a href="https://bassforgeapp-dsp.github.io/bassforge-updates/" rel="noopener noreferrer">sitio oficial de BassForge</a> · <a href="https://play.google.com/store/apps/details?id=com.audiodsp.app" rel="noopener noreferrer">BassForge Completo en Google Play</a>.</p>
       </section>
     </article>
@@ -193,54 +172,34 @@
         <h2>1. Identity and controller</h2>
         <p><strong>Application:</strong> BassForge Music Player Lite.</p>
         <p><strong>Commercial name:</strong> BassForge.</p>
-        <p><strong>Application ID:</strong> <code>com.audiodsp.app.lite</code>.</p>
         <p><strong>Legal controller:</strong> Leonardo Ortega Martínez.</p>
         <p><strong>Privacy contact:</strong> <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
         <p><strong>Effective date:</strong> December 16, 2026, the effective publication date.</p>
       </section>
       <section class="card" id="data-en">
         <h2>2. Information Lite accesses</h2>
-        <p>With the relevant permission, Lite accesses audio files and Android MediaStore metadata such as title, artist, album, duration, URI or location and artwork when available. It may also read local lyrics from locations authorized by the user.</p>
-        <p>To provide its features, Lite stores the derived library, favorites, playlists, queue, playback position and session, Audio Lab and appearance settings, language and local listening statistics on the device.</p>
+        <p>With the relevant permission, Lite accesses audio files and descriptive information such as title, artist, album, duration and artwork when available. It may also read local lyrics from locations authorized by the user.</p>
+        <p>To provide its features, Lite stores the library, favorites, playlists, queue, playback position and session, sound and appearance settings, language and local listening statistics on the device.</p>
       </section>
-      <section class="card" id="local-en">
-        <h2>3. Local audio processing</h2>
-        <p>Playback and Audio Lab tools are processed on the device. DSP is limited to outputs confirmed by BassForge as compatible, including Bluetooth or AUX outputs when the effective route is authorized. If the route is not authorized, Lite uses Bypass as a protection measure.</p>
-        <p>Lite does not process audio from other apps. Processing availability depends on the real output and device protections.</p>
-      </section>
-      <section class="card">
-        <h2>4. External communication</h2>
-        <p>BassForge Lite is distributed free of charge and without advertising. No account feature, external advertising, commercial analytics or commercial telemetry was identified in the audited Release. Automatic updates are disabled (<code>UPDATES_ENABLED=false</code>) and the update manifest URL is empty.</p>
-        <p>Lite opens external pages only after an explicit user action. This page is the published independent policy for Lite; the audited Release still opens the original project's Google Sites policy, and its in-app link will be updated in a later Android version. Lite does not send the library, playlists, preferences or statistics as part of those links.</p>
-        <p class="callout">The browser, Google Play and the hosting provider may process technical request data under their own policies. This page adds no cookies, analytics, advertising, forms or trackers.</p>
+      <section class="card" id="communication-en">
+        <h2>3. Collection, sharing and links</h2>
+        <p>BassForge Lite is free and contains no advertising or commercial tracking. The product audit identified no first-party feature that collects or shares data.</p>
+        <p>External links and email communication start only when the user requests them. The browser, Google Play and the email or hosting provider apply their own policies.</p>
       </section>
       <section class="card" id="permissions-en">
-        <h2>5. Android permissions</h2>
-        <ul>
-          <li>Audio: <code>READ_MEDIA_AUDIO</code> on supported versions or <code>READ_EXTERNAL_STORAGE</code> through Android 12.</li>
-          <li>Notifications: <code>POST_NOTIFICATIONS</code> where required by Android.</li>
-          <li>Foreground playback: <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>.</li>
-        </ul>
-        <p>Lite does not request microphone, camera, location or contacts.</p>
+        <h2>4. Permissions and operation</h2>
+        <p>Lite requests permission to access music on the device, permission to show notifications where required and the permissions needed to continue playback in the background.</p>
+        <p>Playback and audio processing take place locally. Lite does not request microphone, camera, location or contacts.</p>
       </section>
       <section class="card" id="retention-en">
-        <h2>6. Retention and deletion</h2>
-        <p>Local data remains while the app and files remain on the device. Users can manage their library and files through Android, use available local controls and uninstall Lite to remove the app's private data.</p>
-        <p>Original music files and MediaStore data belong to the user and must be removed separately if desired. Lite does not create remote accounts, so there is no remote account to delete.</p>
-      </section>
-      <section class="card">
-        <h2>7. Security, backups and dependencies</h2>
-        <p>Lite asks Android to exclude its data from automatic backups and device transfers through its backup rules. Final behavior may depend on the system and device manufacturer.</p>
-        <p>Static review of the Release configuration, declared dependencies and packaged content identified no advertising, analytics, commercial telemetry or crash-reporting SDKs. The inherited update client is included but remains disabled through <code>UPDATES_ENABLED=false</code> and an empty manifest URL. The final Google Play Data Safety declaration must correspond to the published artifact and remains the developer's responsibility.</p>
-      </section>
-      <section class="card">
-        <h2>8. Children's privacy</h2>
-        <p>The confirmed target audience is users aged 13 and older. Lite has no account feature or age-verification mechanism; this policy does not attribute such a mechanism to the app, and the app does not require children's data.</p>
+        <h2>5. Security, retention and deletion</h2>
+        <p>Information is stored on the device and protected through Android mechanisms. Lite asks Android to exclude its data from automatic backups and transfers, although final behavior may depend on the system and device manufacturer.</p>
+        <p>Users can manage their files and remove Lite's private data by uninstalling the app. Original music files are removed separately through Android.</p>
       </section>
       <section class="card" id="contact-en">
-        <h2>9. Changes and contact</h2>
-        <p>This policy will be updated when the app or its data practices change. The last-updated date will be shown at the top of the page.</p>
-        <p>For privacy questions, use <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
+        <h2>6. Audience, changes and contact</h2>
+        <p>The target audience is users aged 13 and older. Lite has no accounts or age-verification mechanisms and does not require children's data.</p>
+        <p>This policy will be updated when the app or its practices change. For privacy questions, email <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
         <p>Related information: <a href="https://bassforgeapp-dsp.github.io/bassforge-updates/" rel="noopener noreferrer">official BassForge site</a> · <a href="https://play.google.com/store/apps/details?id=com.audiodsp.app" rel="noopener noreferrer">Full BassForge on Google Play</a>.</p>
       </section>
     </article>
