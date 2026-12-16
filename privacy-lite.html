@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08121e">
+  <meta name="description" content="Política de privacidad de BassForge Music Player Lite.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacidad — BassForge Music Player Lite">
+  <meta property="og:description" content="Información sobre el acceso, uso y almacenamiento local de datos en BassForge Music Player Lite.">
+  <link rel="canonical" href="https://bassforgeapp-dsp.github.io/bassforge-updates/privacy-lite.html">
+  <title>Privacidad — BassForge Music Player Lite</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08121e;
+      --surface: rgba(17, 27, 43, .94);
+      --surface-strong: #15253b;
+      --text: #eef5ff;
+      --muted: #aab8ca;
+      --line: rgba(145, 180, 220, .22);
+      --cyan: #61d8f2;
+      --violet: #a98cff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(97, 216, 242, .13), transparent 35rem),
+        radial-gradient(circle at 90% 18%, rgba(169, 140, 255, .12), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.68 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--cyan); }
+    a:hover, a:focus-visible { color: #c5f5ff; }
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; padding: 10px 14px;
+      background: var(--cyan); color: #07131f; border-radius: 10px; font-weight: 700;
+    }
+    .skip-link:focus { top: 12px; z-index: 10; }
+    .shell { width: min(980px, calc(100% - 32px)); max-width: 100%; margin: 0 auto; padding: 28px 0 68px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      margin-bottom: 20px; padding: 12px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: .01em; }
+    .brand img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; background: #fff; }
+    .brand > span { overflow-wrap: anywhere; }
+    .brand span span { color: var(--cyan); }
+    .language-switcher {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+      border: 1px solid var(--line); border-radius: 999px; background: rgba(9, 17, 29, .66);
+    }
+    .language-switcher button {
+      border: 0; border-radius: 999px; padding: 7px 11px; background: transparent; color: var(--muted);
+      font: inherit; font-size: .85rem; font-weight: 800; cursor: pointer;
+    }
+    .language-switcher button[aria-pressed="true"] { background: var(--cyan); color: #07131f; }
+    .hero, .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.18);
+    }
+    .hero { padding: clamp(22px, 5vw, 42px); margin-bottom: 18px; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.14; }
+    .hero p { max-width: 760px; margin: 10px 0; color: var(--muted); }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 800; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px 18px; color: var(--muted); font-size: .92rem; }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0;
+      padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(9,17,29,.65);
+    }
+    .nav a { padding: 5px 8px; text-decoration: none; font-size: .9rem; }
+    .card { min-width: 0; max-width: 100%; padding: clamp(20px, 4vw, 30px); margin-bottom: 16px; overflow-wrap: anywhere; }
+    .card h2 { margin: 0 0 10px; color: var(--cyan); font-size: 1.25rem; line-height: 1.25; }
+    .card h3 { margin: 20px 0 6px; color: #d7caff; font-size: 1rem; }
+    .card p { margin: 9px 0; }
+    .card ul { margin: 10px 0; padding-left: 1.35rem; }
+    .card li + li { margin-top: 6px; }
+    code { color: #dbe9ff; overflow-wrap: anywhere; }
+    .callout { border-left: 4px solid var(--violet); padding: 12px 16px; background: rgba(169,140,255,.08); border-radius: 0 12px 12px 0; }
+    .panel[hidden] { display: none; }
+    footer { padding: 18px 4px; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 620px) {
+      .shell { width: min(980px, calc(100% - 20px)); padding-top: 12px; }
+      .topbar { align-items: flex-start; }
+      .brand img { width: 40px; height: 40px; }
+      .nav { gap: 3px; }
+      .nav a { font-size: .82rem; padding: 4px 6px; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#privacy-content">Saltar al contenido</a>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#privacy-content" aria-label="BassForge Music Player Lite, política de privacidad">
+      <img src="data:image/png;base64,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xH3msgdfleyu6x45ckTu5uY4TnV1tWEYtbW13mcrfziBWgAZGRnvvfdez549/dCGAy0ANNsOP7K8cxynsrKytLT0448//uijjzZt2vT111/v2bMnEolEIhFVNOi6ruu6aZqqpLMsS812VyWgLEBVTpywWdAolytuh758evU0O+o6I9cbACon5M/btq1Wa3t/yxsn/iz35SRj0zTHjh3b/azufNZoASB1Gxmu44Yj4dLS0jfffHPdunUffvhhZWWl7OGRc9ijyjgZFVHlpixeowpZtZWFaNSTkE8hALz9ObFPMrbTyfuTdS2/UMEQ97ULfx86bdt2ly5dVqxYUVBQEHuDaAHQAkDyO3bs2Lp165YtW7Zs2bKSkpJwOBwIBGRZpk4I0XU9agfjuqbEiJjJMyc1ovg9S8+6xjDj9gjFfUqxj6AKd28MRO3oWVfXk88bl8FgcMaMGQUFBcz9pwWAlOtZ2rVr14IFC15++eWtW7dWV1dHlWLejngqg0m51+xVV101f/78YDCoQo4rQwAgyVVXV69bt27evHmLFy+urq7Wdb22tpajBUQq9fjpul5YWLhs2TJ19oufTymAoAsI30ckEjF0ozZcu2TJkqeffnrjxo2WZRmGIRepBgIB2SPMhUr60l/WBUOh0KOPPtqxY0fadgQAkp9t24sWLXr88cc3bdoUVceXa1npAUi13cWHDxtOrZ8uICR/pW/NmjUPPvjgu+++6+3WV1NWjm9j8N3JPFy3JH4/XH755S+99FJGRoZ30J4wIACQbNsRV1RUPPTQQ3Pnzj127JjjOHLxrXc2i3f0z597FKNx9enTZ+HChW3bto2atUUACLqAkEzN/DfffPNXv/rVjh07LMuSNX0+4an8ftA0rWvXri+99JIs/UEAIDlVVVX913/91xNPPFFbW+tdtFXXUiYq/kkfALqud+7cef78+V27do260T4/pQAEAE7Czp07p06dunLlSrU2lWuCLl26zJ8/v1evXrI3mOKeAEAS2rJly/jx4z/55BPTNOXyXa4JevToMW/evB49evhqZ1kQABCNOLvjH//4x9ixYysqKpjZCfWu6Nev36uvvtq+fXtd14VOX18q0rkEyc2xnZUrV44bN+7AgQOxG7FxfURKdvrruj5ixIgFCxa0b9+eqgAtACStt1a8NXHixMOHD8tPvir02eMlZSv+rVu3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" alt="Logotipo monocromático de BassForge Lite" width="512" height="512">
+      <span>Bass<span>Forge</span> Lite</span>
+    </a>
+    <div class="language-switcher" role="group" aria-label="Selector de idioma">
+      <button type="button" data-language="es" aria-pressed="true" aria-label="Mostrar español">ES</button>
+      <button type="button" data-language="en" aria-pressed="false" aria-label="Show English">EN</button>
+    </div>
+  </header>
+
+  <main id="privacy-content">
+    <section class="hero">
+      <span class="eyebrow">BassForge Lite · Privacy</span>
+      <h1 data-lang="es">Política de privacidad</h1>
+      <h1 data-lang="en" hidden>Privacy policy</h1>
+      <p data-lang="es">BassForge Music Player Lite para Android (<code>com.audiodsp.app.lite</code>).</p>
+      <p data-lang="en" hidden>BassForge Music Player Lite for Android (<code>com.audiodsp.app.lite</code>).</p>
+      <p class="callout" data-lang="es"><strong>Política vigente desde el 16 de diciembre de 2026.</strong></p>
+      <p class="callout" data-lang="en" hidden><strong>Policy effective December 16, 2026.</strong></p>
+      <div class="meta">
+        <span>Application ID: <code>com.audiodsp.app.lite</code></span>
+        <span data-lang="es">Última actualización: 16 de diciembre de 2026</span>
+        <span data-lang="en" hidden>Last updated: December 16, 2026</span>
+      </div>
+    </section>
+
+    <nav class="nav" aria-label="Navegación de la política">
+      <a href="#identity" data-lang="es">Identidad</a><a href="#identity" data-lang="en" hidden>Identity</a>
+      <a href="#data" data-lang="es">Datos</a><a href="#data" data-lang="en" hidden>Data</a>
+      <a href="#local" data-lang="es">Procesamiento local</a><a href="#local" data-lang="en" hidden>Local processing</a>
+      <a href="#permissions" data-lang="es">Permisos</a><a href="#permissions" data-lang="en" hidden>Permissions</a>
+      <a href="#retention" data-lang="es">Conservación</a><a href="#retention" data-lang="en" hidden>Retention</a>
+      <a href="#contact" data-lang="es">Contacto</a><a href="#contact" data-lang="en" hidden>Contact</a>
+    </nav>
+
+    <article class="panel" data-language-panel="es">
+      <section class="card" id="identity">
+        <h2>1. Identidad y responsable</h2>
+        <p><strong>Aplicación:</strong> BassForge Music Player Lite.</p>
+        <p><strong>Nombre comercial:</strong> BassForge.</p>
+        <p><strong>Application ID:</strong> <code>com.audiodsp.app.lite</code>.</p>
+        <p><strong>Responsable legal:</strong> Leonardo Ortega Martínez.</p>
+        <p><strong>Contacto de privacidad:</strong> <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
+        <p><strong>Fecha de entrada en vigor:</strong> 16 de diciembre de 2026, fecha efectiva de publicación.</p>
+      </section>
+      <section class="card" id="data">
+        <h2>2. Información a la que accede Lite</h2>
+        <p>Con el permiso correspondiente, Lite accede a archivos de audio y metadatos disponibles en Android MediaStore, como título, artista, álbum, duración, URI o ubicación y carátula cuando existe. También puede leer letras locales en las ubicaciones que el usuario autorice.</p>
+        <p>Para prestar sus funciones, Lite conserva localmente la biblioteca derivada, favoritos, playlists, cola, posición y sesión de reproducción, preferencias de Audio Lab y apariencia, idioma y estadísticas locales de escucha.</p>
+      </section>
+      <section class="card" id="local">
+        <h2>3. Procesamiento local de audio</h2>
+        <p>La reproducción y las herramientas de Audio Lab se procesan en el dispositivo. El DSP está limitado a salidas que BassForge confirma como compatibles, incluidas salidas Bluetooth o AUX cuando la ruta efectiva está autorizada. Si la ruta no está autorizada, Lite utiliza Bypass como protección.</p>
+        <p>Lite no procesa el audio de otras aplicaciones. La disponibilidad del procesamiento depende de la salida real y de las protecciones del dispositivo.</p>
+      </section>
+      <section class="card">
+        <h2>4. Comunicación externa</h2>
+        <p>BassForge Lite se distribuye gratuitamente y sin anuncios. En el Release auditado no se identificó una función de cuenta, anuncios externos, analítica comercial ni telemetría comercial. Las actualizaciones automáticas están deshabilitadas (<code>UPDATES_ENABLED=false</code>) y la URL de manifiesto está vacía.</p>
+        <p>Lite abre páginas externas únicamente después de una acción explícita del usuario. Esta página es la política independiente publicada para Lite; el Release auditado todavía abre la política de Google Sites del proyecto original y su enlace interno se actualizará en una versión Android posterior. Lite no envía la biblioteca, playlists, preferencias ni estadísticas como parte de esos enlaces.</p>
+        <p class="callout">El navegador, Google Play y el proveedor de alojamiento pueden procesar datos técnicos de sus propias solicitudes conforme a sus políticas. Esta página no añade cookies, analítica, publicidad, formularios ni rastreadores.</p>
+      </section>
+      <section class="card" id="permissions">
+        <h2>5. Permisos de Android</h2>
+        <ul>
+          <li>Audio: <code>READ_MEDIA_AUDIO</code> en versiones compatibles o <code>READ_EXTERNAL_STORAGE</code> hasta Android 12.</li>
+          <li>Notificaciones: <code>POST_NOTIFICATIONS</code>, cuando Android lo requiera.</li>
+          <li>Reproducción en primer plano: <code>FOREGROUND_SERVICE</code> y <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>.</li>
+        </ul>
+        <p>Lite no solicita micrófono, cámara, ubicación ni contactos.</p>
+      </section>
+      <section class="card" id="retention">
+        <h2>6. Conservación y eliminación</h2>
+        <p>Los datos locales se conservan mientras la aplicación y los archivos existan en el dispositivo. El usuario puede administrar su biblioteca y archivos desde Android, utilizar los controles locales disponibles y desinstalar Lite para eliminar los datos privados de la aplicación.</p>
+        <p>Los archivos originales de música y los datos de MediaStore pertenecen al usuario y deben eliminarse por separado si así lo desea. Lite no crea cuentas remotas, por lo que no existe una cuenta remota que eliminar.</p>
+      </section>
+      <section class="card">
+        <h2>7. Seguridad, copias y dependencias</h2>
+        <p>Lite solicita a Android excluir sus datos de copias automáticas y transferencias mediante sus reglas de respaldo. El resultado final puede depender del sistema y del fabricante.</p>
+        <p>La revisión estática de la configuración Release, las dependencias declaradas y el contenido empaquetado no identificó SDKs de anuncios, analítica, telemetría comercial ni informes de fallos. El cliente heredado de actualizaciones está incluido, pero permanece deshabilitado mediante <code>UPDATES_ENABLED=false</code> y una URL de manifiesto vacía. La declaración final de Google Play Data Safety debe corresponder al artefacto publicado y sigue siendo responsabilidad del desarrollador.</p>
+      </section>
+      <section class="card">
+        <h2>8. Privacidad de menores</h2>
+        <p>El público objetivo confirmado es de usuarios de 13 años en adelante. Lite no incluye una función de cuenta ni mecanismos de verificación de edad; esta política no atribuye ese mecanismo a la aplicación ni solicita datos de menores como requisito.</p>
+      </section>
+      <section class="card" id="contact">
+        <h2>9. Cambios y contacto</h2>
+        <p>Esta política se actualizará cuando cambien la aplicación o sus prácticas de datos. La fecha de la última actualización se mostrará al inicio de la página.</p>
+        <p>Para preguntas de privacidad, use <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
+        <p>Información relacionada: <a href="https://bassforgeapp-dsp.github.io/bassforge-updates/" rel="noopener noreferrer">sitio oficial de BassForge</a> · <a href="https://play.google.com/store/apps/details?id=com.audiodsp.app" rel="noopener noreferrer">BassForge Completo en Google Play</a>.</p>
+      </section>
+    </article>
+
+    <article class="panel" data-language-panel="en" hidden>
+      <section class="card" id="identity-en">
+        <h2>1. Identity and controller</h2>
+        <p><strong>Application:</strong> BassForge Music Player Lite.</p>
+        <p><strong>Commercial name:</strong> BassForge.</p>
+        <p><strong>Application ID:</strong> <code>com.audiodsp.app.lite</code>.</p>
+        <p><strong>Legal controller:</strong> Leonardo Ortega Martínez.</p>
+        <p><strong>Privacy contact:</strong> <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
+        <p><strong>Effective date:</strong> December 16, 2026, the effective publication date.</p>
+      </section>
+      <section class="card" id="data-en">
+        <h2>2. Information Lite accesses</h2>
+        <p>With the relevant permission, Lite accesses audio files and Android MediaStore metadata such as title, artist, album, duration, URI or location and artwork when available. It may also read local lyrics from locations authorized by the user.</p>
+        <p>To provide its features, Lite stores the derived library, favorites, playlists, queue, playback position and session, Audio Lab and appearance settings, language and local listening statistics on the device.</p>
+      </section>
+      <section class="card" id="local-en">
+        <h2>3. Local audio processing</h2>
+        <p>Playback and Audio Lab tools are processed on the device. DSP is limited to outputs confirmed by BassForge as compatible, including Bluetooth or AUX outputs when the effective route is authorized. If the route is not authorized, Lite uses Bypass as a protection measure.</p>
+        <p>Lite does not process audio from other apps. Processing availability depends on the real output and device protections.</p>
+      </section>
+      <section class="card">
+        <h2>4. External communication</h2>
+        <p>BassForge Lite is distributed free of charge and without advertising. No account feature, external advertising, commercial analytics or commercial telemetry was identified in the audited Release. Automatic updates are disabled (<code>UPDATES_ENABLED=false</code>) and the update manifest URL is empty.</p>
+        <p>Lite opens external pages only after an explicit user action. This page is the published independent policy for Lite; the audited Release still opens the original project's Google Sites policy, and its in-app link will be updated in a later Android version. Lite does not send the library, playlists, preferences or statistics as part of those links.</p>
+        <p class="callout">The browser, Google Play and the hosting provider may process technical request data under their own policies. This page adds no cookies, analytics, advertising, forms or trackers.</p>
+      </section>
+      <section class="card" id="permissions-en">
+        <h2>5. Android permissions</h2>
+        <ul>
+          <li>Audio: <code>READ_MEDIA_AUDIO</code> on supported versions or <code>READ_EXTERNAL_STORAGE</code> through Android 12.</li>
+          <li>Notifications: <code>POST_NOTIFICATIONS</code> where required by Android.</li>
+          <li>Foreground playback: <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>.</li>
+        </ul>
+        <p>Lite does not request microphone, camera, location or contacts.</p>
+      </section>
+      <section class="card" id="retention-en">
+        <h2>6. Retention and deletion</h2>
+        <p>Local data remains while the app and files remain on the device. Users can manage their library and files through Android, use available local controls and uninstall Lite to remove the app's private data.</p>
+        <p>Original music files and MediaStore data belong to the user and must be removed separately if desired. Lite does not create remote accounts, so there is no remote account to delete.</p>
+      </section>
+      <section class="card">
+        <h2>7. Security, backups and dependencies</h2>
+        <p>Lite asks Android to exclude its data from automatic backups and device transfers through its backup rules. Final behavior may depend on the system and device manufacturer.</p>
+        <p>Static review of the Release configuration, declared dependencies and packaged content identified no advertising, analytics, commercial telemetry or crash-reporting SDKs. The inherited update client is included but remains disabled through <code>UPDATES_ENABLED=false</code> and an empty manifest URL. The final Google Play Data Safety declaration must correspond to the published artifact and remains the developer's responsibility.</p>
+      </section>
+      <section class="card">
+        <h2>8. Children's privacy</h2>
+        <p>The confirmed target audience is users aged 13 and older. Lite has no account feature or age-verification mechanism; this policy does not attribute such a mechanism to the app, and the app does not require children's data.</p>
+      </section>
+      <section class="card" id="contact-en">
+        <h2>9. Changes and contact</h2>
+        <p>This policy will be updated when the app or its data practices change. The last-updated date will be shown at the top of the page.</p>
+        <p>For privacy questions, use <a href="mailto:bassforgeapp@gmail.com">bassforgeapp@gmail.com</a>.</p>
+        <p>Related information: <a href="https://bassforgeapp-dsp.github.io/bassforge-updates/" rel="noopener noreferrer">official BassForge site</a> · <a href="https://play.google.com/store/apps/details?id=com.audiodsp.app" rel="noopener noreferrer">Full BassForge on Google Play</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <span data-lang="es">Política de privacidad de BassForge Lite. Última actualización: 16 de diciembre de 2026.</span>
+    <span data-lang="en" hidden>BassForge Lite privacy policy. Last updated: December 16, 2026.</span>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-language]"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll("[data-language-panel]"));
+  var translatable = Array.prototype.slice.call(document.querySelectorAll("[data-lang]"));
+  function normalize(value) { return value === "en" ? "en" : "es"; }
+  function apply(language) {
+    var selected = normalize(language);
+    document.documentElement.lang = selected;
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-language") === selected));
+    });
+    panels.forEach(function (panel) {
+      panel.hidden = panel.getAttribute("data-language-panel") !== selected;
+    });
+    translatable.forEach(function (node) {
+      node.hidden = node.getAttribute("data-lang") !== selected;
+    });
+    try { window.localStorage.setItem("bassforge-lite-policy-language", selected); } catch (_) {}
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () { apply(button.getAttribute("data-language")); });
+  });
+  var stored = null;
+  try { stored = window.localStorage.getItem("bassforge-lite-policy-language"); } catch (_) {}
+  apply(stored || (navigator.language && navigator.language.toLowerCase().indexOf("en") === 0 ? "en" : "es"));
+}());
+</script>
+</body>
+</html>
